@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Smoke Tests — FINAL 1209 V 009</title>
+    <link rel="stylesheet" href="css/stitch.css">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #181112;
+            color: #fff;
+            padding: 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #e9445f;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #b89da2;
+            margin-bottom: 32px;
+        }
+
+        .test-group {
+            background: #211114;
+            border: 1px solid #38292b;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .test-group h2 {
+            color: #e9445f;
+            font-size: 18px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .test-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .test-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .test-name {
+            flex: 1;
+        }
+
+        .test-status {
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .status-pass {
+            background: rgba(11, 218, 146, 0.2);
+            color: #0bda92;
+        }
+
+        .status-fail {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+        }
+
+        .status-pending {
+            background: rgba(255, 255, 255, 0.1);
+            color: #b89da2;
+        }
+
+        .status-running {
+            background: rgba(52, 152, 219, 0.2);
+            color: #3498db;
+        }
+
+        .run-btn {
+            background: #e9445f;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 24px;
+            font-size: 16px;
+        }
+
+        .run-btn:hover {
+            background: #d13b54;
+        }
+
+        .run-btn:disabled {
+            background: #38292b;
+            cursor: not-allowed;
+        }
+
+        .summary {
+            background: #211114;
+            border: 1px solid #38292b;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 32px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            text-align: center;
+        }
+
+        .summary-item h3 {
+            font-size: 32px;
+            margin-bottom: 4px;
+        }
+
+        .summary-item p {
+            color: #b89da2;
+            font-size: 14px;
+        }
+
+        .summary-pass {
+            color: #0bda92;
+        }
+
+        .summary-fail {
+            color: #e74c3c;
+        }
+
+        .summary-total {
+            color: #3498db;
+        }
+
+        .log-output {
+            background: #0d0809;
+            border: 1px solid #38292b;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 24px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .log-entry {
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .log-pass {
+            color: #0bda92;
+        }
+
+        .log-fail {
+            color: #e74c3c;
+        }
+
+        .log-info {
+            color: #3498db;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🧪 LMS Smoke Tests</h1>
+    <p class="subtitle">FINAL 1209 V 009 — Automated Test Suite</p>
+
+    <button class="run-btn" id="run-all-btn" onclick="runAllTests()">▶️ Run All Tests</button>
+
+    <!-- Test Groups -->
+    <div class="test-group">
+        <h2>📁 File Loading</h2>
+        <div class="test-item">
+            <span class="test-name">lms_content.json loads</span>
+            <span class="test-status status-pending" id="test-content">Pending</span>
+        </div>
+        <div class="test-item">
+            <span class="test-name">quiz_data.json loads</span>
+            <span class="test-status status-pending" id="test-quiz">Pending</span>
+        </div>
+        <div class="test-item">
+            <span class="test-name">style_config.json loads</span>
+            <span class="test-status status-pending" id="test-style">Pending</span>
+        </div>
+    </div>
+
+    <div class="test-group">
+        <h2>📊 Content Structure</h2>
+        <div class="test-item">
+            <span class="test-name">4 hours present</span>
+            <span class="test-status status-pending" id="test-hours">Pending</span>
+        </div>
+        <div class="test-item">
+            <span class="test-name">Lessons in each hour</span>
+            <span class="test-status status-pending" id="test-lessons">Pending</span>
+        </div>
+        <div class="test-item">
+            <span class="test-name">Quiz questions present</span>
+            <span class="test-status status-pending" id="test-quiz-count">Pending</span>
+        </div>
+    </div>
+
+    <div class="test-group">
+        <h2>🔧 JavaScript Modules</h2>
+        <div class="test-item">
+            <span class="test-name">LMSApp class defined</span>
+            <span class="test-status status-pending" id="test-app">Pending</span>
+        </div>
+        <div class="test-item">
+            <span class="test-name">LMSDebug available</span>
+            <span class="test-status status-pending" id="test-debug">Pending</span>
+        </div>
+        <div class="test-item">
+            <span class="test-name">Factory class defined</span>
+            <span class="test-status status-pending" id="test-factory">Pending</span>
+        </div>
+    </div>
+
+    <div class="test-group">
+        <h2>💾 Storage</h2>
+        <div class="test-item">
+            <span class="test-name">localStorage read/write</span>
+            <span class="test-status status-pending" id="test-storage">Pending</span>
+        </div>
+        <div class="test-item">
+            <span class="test-name">sessionStorage read/write</span>
+            <span class="test-status status-pending" id="test-session">Pending</span>
+        </div>
+    </div>
+
+    <div class="test-group">
+        <h2>🔊 Browser APIs</h2>
+        <div class="test-item">
+            <span class="test-name">Web Speech API (TTS)</span>
+            <span class="test-status status-pending" id="test-speech">Pending</span>
+        </div>
+        <div class="test-item">
+            <span class="test-name">Fetch API</span>
+            <span class="test-status status-pending" id="test-fetch">Pending</span>
+        </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary">
+        <div class="summary-item">
+            <h3 class="summary-pass" id="pass-count">0</h3>
+            <p>Passed</p>
+        </div>
+        <div class="summary-item">
+            <h3 class="summary-fail" id="fail-count">0</h3>
+            <p>Failed</p>
+        </div>
+        <div class="summary-item">
+            <h3 id="pending-count">12</h3>
+            <p>Pending</p>
+        </div>
+        <div class="summary-item">
+            <h3 class="summary-total" id="total-count">12</h3>
+            <p>Total</p>
+        </div>
+    </div>
+
+    <!-- Log Output -->
+    <div class="log-output" id="log-output">
+        <div class="log-entry log-info">🧪 Test suite ready. Click "Run All Tests" to begin.</div>
+    </div>
+
+    <script>
+        // Test Results
+        let results = {
+            passed: 0,
+            failed: 0,
+            total: 12
+        };
+
+        // Logging
+        function log(message, type = 'info') {
+            const output = document.getElementById('log-output');
+            const entry = document.createElement('div');
+            entry.className = `log-entry log-${type}`;
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            output.appendChild(entry);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function setStatus(id, status, detail = '') {
+            const el = document.getElementById(id);
+            el.className = `test-status status-${status}`;
+            el.textContent = status === 'pass' ? '✅ Pass' : status === 'fail' ? '❌ Fail' : status === 'running' ? '⏳ Running' : 'Pending';
+            if (detail) el.textContent += ` (${detail})`;
+        }
+
+        function updateSummary() {
+            document.getElementById('pass-count').textContent = results.passed;
+            document.getElementById('fail-count').textContent = results.failed;
+            document.getElementById('pending-count').textContent = results.total - results.passed - results.failed;
+        }
+
+        // Test Functions
+        async function testContentLoad() {
+            setStatus('test-content', 'running');
+            try {
+                const response = await fetch('data/lms_content.json');
+                const data = await response.json();
+                if (data && data.hours) {
+                    window.testContent = data;
+                    setStatus('test-content', 'pass');
+                    log('✅ lms_content.json loaded successfully', 'pass');
+                    results.passed++;
+                } else {
+                    throw new Error('Invalid structure');
+                }
+            } catch (e) {
+                setStatus('test-content', 'fail');
+                log(`❌ lms_content.json failed: ${e.message}`, 'fail');
+                results.failed++;
+            }
+            updateSummary();
+        }
+
+        async function testQuizLoad() {
+            setStatus('test-quiz', 'running');
+            try {
+                const response = await fetch('data/quiz_data.json');
+                const data = await response.json();
+                if (data) {
+                    window.testQuiz = data;
+                    setStatus('test-quiz', 'pass');
+                    log('✅ quiz_data.json loaded successfully', 'pass');
+                    results.passed++;
+                } else {
+                    throw new Error('Invalid structure');
+                }
+            } catch (e) {
+                setStatus('test-quiz', 'fail');
+                log(`❌ quiz_data.json failed: ${e.message}`, 'fail');
+                results.failed++;
+            }
+            updateSummary();
+        }
+
+        async function testStyleLoad() {
+            setStatus('test-style', 'running');
+            try {
+                const response = await fetch('data/style_config.json');
+                const data = await response.json();
+                if (data) {
+                    setStatus('test-style', 'pass');
+                    log('✅ style_config.json loaded successfully', 'pass');
+                    results.passed++;
+                } else {
+                    throw new Error('Invalid structure');
+                }
+            } catch (e) {
+                setStatus('test-style', 'fail');
+                log(`❌ style_config.json failed: ${e.message}`, 'fail');
+                results.failed++;
+            }
+            updateSummary();
+        }
+
+        function testHours() {
+            setStatus('test-hours', 'running');
+            if (window.testContent && window.testContent.hours && window.testContent.hours.length === 4) {
+                setStatus('test-hours', 'pass', '4 hours');
+                log('✅ 4 hours present in content', 'pass');
+                results.passed++;
+            } else {
+                setStatus('test-hours', 'fail');
+                log('❌ Expected 4 hours', 'fail');
+                results.failed++;
+            }
+            updateSummary();
+        }
+
+        function testLessons() {
+            setStatus('test-lessons', 'running');
+            if (window.testContent && window.testContent.hours) {
+                let total = 0;
+                window.testContent.hours.forEach(h => {
+                    total += h.lessons ? h.lessons.length : 0;
+                });
+                if (total > 0) {
+                    setStatus('test-lessons', 'pass', `${total} lessons`);
+                    log(`✅ ${total} total lessons across all hours`, 'pass');
+                    results.passed++;
+                } else {
+                    setStatus('test-lessons', 'fail');
+                    log('❌ No lessons found', 'fail');
+                    results.failed++;
+                }
+            } else {
+                setStatus('test-lessons', 'fail');
+                log('❌ Content not loaded', 'fail');
+                results.failed++;
+            }
+            updateSummary();
+        }
+
+        function testQuizCount() {
+            setStatus('test-quiz-count', 'running');
+            let count = 0;
+            if (window.testQuiz) {
+                // Try different structures
+                if (window.testQuiz.questions) count = window.testQuiz.questions.length;
+                else if (window.testQuiz.quizzes) {
+                    Object.values(window.testQuiz.quizzes).forEach(q => {
+                        if (Array.isArray(q)) count += q.length;
+                    });
+                }
+            }
+            if (count > 0) {
+                setStatus('test-quiz-count', 'pass', `${count} questions`);
+                log(`✅ ${count} quiz questions found`, 'pass');
+                results.passed++;
+            } else {
+                setStatus('test-quiz-count', 'fail');
+                log('❌ No quiz questions found', 'fail');
+                results.failed++;
+            }
+            updateSummary();
+        }
+
+        function testApp() {
+            setStatus('test-app', 'running');
+            if (typeof LMSApp === 'function') {
+                setStatus('test-app', 'pass');
+                log('✅ LMSApp class is defined', 'pass');
+                results.passed++;
+            } else {
+                setStatus('test-app', 'fail');
+                log('❌ LMSApp class not found (expected - separate from smoke tests)', 'fail');
+                results.failed++;
+            }
+            updateSummary();
+        }
+
+        function testDebug() {
+            setStatus('test-debug', 'running');
+            if (typeof LMSDebug !== 'undefined' && LMSDebug.log) {
+                setStatus('test-debug', 'pass');
+                log('✅ LMSDebug utility available', 'pass');
+                results.passed++;
+            } else {
+                setStatus('test-debug', 'fail');
+                log('❌ LMSDebug not found', 'fail');
+                results.failed++;
+            }
+            updateSummary();
+        }
+
+        function testFactory() {
+            setStatus('test-factory', 'running');
+            if (typeof Factory !== 'undefined' || typeof LMSFactory !== 'undefined') {
+                setStatus('test-factory', 'pass');
+                log('✅ Factory class is defined', 'pass');
+                results.passed++;
+            } else {
+                setStatus('test-factory', 'fail');
+                log('❌ Factory class not found (expected - separate page)', 'fail');
+                results.failed++;
+            }
+            updateSummary();
+        }
+
+        function testStorage() {
+            setStatus('test-storage', 'running');
+            try {
+                const testKey = 'lms-test-' + Date.now();
+                localStorage.setItem(testKey, 'test');
+                const val = localStorage.getItem(testKey);
+                localStorage.removeItem(testKey);
+                if (val === 'test') {
+                    setStatus('test-storage', 'pass');
+                    log('✅ localStorage working', 'pass');
+                    results.passed++;
+                } else {
+                    throw new Error('Read/write mismatch');
+                }
+            } catch (e) {
+                setStatus('test-storage', 'fail');
+                log(`❌ localStorage failed: ${e.message}`, 'fail');
+                results.failed++;
+            }
+            updateSummary();
+        }
+
+        function testSession() {
+            setStatus('test-session', 'running');
+            try {
+                const testKey = 'lms-test-' + Date.now();
+                sessionStorage.setItem(testKey, 'test');
+                const val = sessionStorage.getItem(testKey);
+                sessionStorage.removeItem(testKey);
+                if (val === 'test') {
+                    setStatus('test-session', 'pass');
+                    log('✅ sessionStorage working', 'pass');
+                    results.passed++;
+                } else {
+                    throw new Error('Read/write mismatch');
+                }
+            } catch (e) {
+                setStatus('test-session', 'fail');
+                log(`❌ sessionStorage failed: ${e.message}`, 'fail');
+                results.failed++;
+            }
+            updateSummary();
+        }
+
+        function testSpeech() {
+            setStatus('test-speech', 'running');
+            if ('speechSynthesis' in window) {
+                setStatus('test-speech', 'pass');
+                log('✅ Web Speech API (TTS) available', 'pass');
+                results.passed++;
+            } else {
+                setStatus('test-speech', 'fail');
+                log('❌ Web Speech API not supported', 'fail');
+                results.failed++;
+            }
+            updateSummary();
+        }
+
+        function testFetch() {
+            setStatus('test-fetch', 'running');
+            if (typeof fetch === 'function') {
+                setStatus('test-fetch', 'pass');
+                log('✅ Fetch API available', 'pass');
+                results.passed++;
+            } else {
+                setStatus('test-fetch', 'fail');
+                log('❌ Fetch API not supported', 'fail');
+                results.failed++;
+            }
+            updateSummary();
+        }
+
+        // Run All Tests
+        async function runAllTests() {
+            const btn = document.getElementById('run-all-btn');
+            btn.disabled = true;
+            btn.textContent = '⏳ Running...';
+
+            // Reset
+            results = { passed: 0, failed: 0, total: 12 };
+            document.getElementById('log-output').innerHTML = '';
+            log('🚀 Starting smoke test suite...', 'info');
+
+            // Run tests in sequence
+            await testContentLoad();
+            await testQuizLoad();
+            await testStyleLoad();
+            testHours();
+            testLessons();
+            testQuizCount();
+            testApp();
+            testDebug();
+            testFactory();
+            testStorage();
+            testSession();
+            testSpeech();
+            testFetch();
+
+            // Final summary
+            log('', 'info');
+            log(`📊 Test Results: ${results.passed}/${results.total} passed`, results.failed === 0 ? 'pass' : 'fail');
+            if (results.failed === 0) {
+                log('🎉 All tests passed! Ready for release.', 'pass');
+            } else {
+                log(`⚠️ ${results.failed} tests failed. Review before release.`, 'fail');
+            }
+
+            btn.disabled = false;
+            btn.textContent = '▶️ Run All Tests';
+        }
+    </script>
+
+    <!-- Load debug module for testing -->
+    <script src="js/debug.js"></script>
+</body>
+
+</html>

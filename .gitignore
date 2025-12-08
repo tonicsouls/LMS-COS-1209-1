@@ -1,0 +1,6 @@
+# Ignore secrets and env
+data/secrets.json
+data/oauth_config.json
+node_modules/
+.vscode/
+*.log

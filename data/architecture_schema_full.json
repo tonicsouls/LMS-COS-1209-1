@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lms-architecture-v1.1",
+  "title": "Texas Cosmetology LMS Architecture Schema",
+  "description": "Complete data contract specification for LMS frontend/backend integration",
+  "version": "1.1.0",
+  "lastUpdated": "2025-12-07T09:20:00Z",
+  "constraints": {
+    "courseDuration": { "value": 240, "unit": "minutes", "locked": true },
+    "hourCount": { "value": 4, "locked": true },
+    "contentTimeRatio": { "content": 50, "education": 60, "description": "50 min content = 60 min education credit" },
+    "perfectionThreshold": { "value": 0.85, "description": "85% minimum for W1 -> W2 transition" }
+  },
+  "mediaTypes": {
+    "AUD+TXT": {
+      "code": "AUD+TXT",
+      "name": "Audio + Text (VIDEO-FREE Basic)",
+      "description": "Audio narration with synchronized transcript overlay. No images required. The mandatory fallback.",
+      "isVideoFree": true,
+      "isMandatoryFallback": true,
+      "requiredAssets": ["tts_script"],
+      "optionalAssets": ["audio_file"]
+    },
+    "AUD+IMG": {
+      "code": "AUD+IMG",
+      "name": "Audio + Images (VIDEO-FREE Standard)",
+      "description": "Audio narration with timed image/PDF slides. This is the standard Video-Free delivery mode with visuals.",
+      "isVideoFree": true,
+      "requiredAssets": ["audio_file","image_sequence"],
+      "optionalAssets": ["tts_script","pdf_slides"],
+      "supportsFormats": ["jpg","png","gif","pdf"]
+    },
+    "VID": { "code": "VID", "name": "Video", "description": "Full video file (MP4 or HLS stream)", "isVideoFree": false, "requiredAssets": ["video_file"], "optionalAssets": ["transcript","captions"] },
+    "PRACTICUM": { "code": "PRACTICUM", "name": "Interactive", "description": "User must make a choice to proceed", "isVideoFree": false, "requiredAssets": ["interaction_component","audio_file"], "optionalAssets": [] },
+    "QUIZ": { "code": "QUIZ", "name": "Assessment", "description": "JSON-based graded questions", "isVideoFree": false, "requiredAssets": ["quiz_json"], "optionalAssets": [] }
+  },
+  "l5MediaSequenceSchema": {
+    "description": "Schema for L5 media sequencing in Video-Free Player",
+    "purpose": "Defines how images/PDFs are arranged on a timeline synced with audio",
+    "schema": {
+      "lessonId": "string",
+      "audioTrack": { "file": "string", "duration": "number" },
+      "slides": [ { "id": "string", "type": "image | pdf_page", "source": "string", "pageNumber": "number", "startTime": "number", "endTime": "number", "overlayText": "string", "overlayPosition": "top | center | bottom", "transition": "fade | slide | cut" } ]
+    }
+  },
+  "hourTypes": {
+    "preset": { "name": "Preset", "description": "Pre-defined by regulation", "editable": false, "color": "#4caf50" },
+    "state_content": { "name": "State Content", "description": "State-provided media", "editable": false, "color": "#2196f3" },
+    "clean_slate": { "name": "Clean Slate", "description": "Architect has full control", "editable": true, "color": "#ff9800" }
+  },
+  "curriculumStatuses": {
+    "include": { "label": "Include", "icon": "✅", "color": "#4caf50" },
+    "maybe": { "label": "Maybe", "icon": "🤔", "color": "#ff9800" },
+    "exclude": { "label": "Exclude", "icon": "❌", "color": "#f44336" },
+    "unassigned": { "label": "Unassigned", "icon": "📥", "color": "#9e9e9e" }
+  },
+  "contentStatuses": { "ready": { "label": "Ready", "icon": "✅", "color": "#4caf50" }, "pending": { "label": "Pending", "icon": "🟡", "color": "#ff9800" }, "missing": { "label": "Missing", "icon": "🔴", "color": "#f44336" } },
+  "tierTypes": [
+    { "key": "intro", "icon": "📝", "name": "Introduction", "order": 1 },
+    { "key": "hook", "icon": "🪝", "name": "Hook", "order": 2 },
+    { "key": "code", "icon": "📜", "name": "Code", "order": 3 },
+    { "key": "translation", "icon": "🗣️", "name": "Translation", "order": 4 },
+    { "key": "breakdown", "icon": "⚙️", "name": "Breakdown", "order": 5 },
+    { "key": "concept", "icon": "💡", "name": "Key Concept", "order": 6 },
+    { "key": "application", "icon": "✅", "name": "Application", "order": 7 },
+    { "key": "summary", "icon": "📝", "name": "Summary", "order": 8 },
+    { "key": "notecard", "icon": "🃏", "name": "Notecard", "order": 9 }
+  ],
+  "workflows": {
+    "W1": { "name": "Organizing", "phase": "Architect", "status": "current", "description": "Structure curriculum, assign media types, link laws, set time budgets", "tools": ["Kanban","Hour Planner","Law Validator","View A/B/C"], "output": "Locked curriculum plan with placeholders", "transition": { "name": "Click Down", "requires": "85% perfection score" } },
+    "W2": { "name": "Editing", "phase": "Content Factory", "status": "next", "description": "Generate assets, write scripts, define media sequences (placeholders to real)", "tools": ["Director Mode","Script Editor","Media Planner","Factory API (Gemini, ElevenLabs)"], "output": "Asset manifest with generated files + sequence definitions", "transition": { "name": "Assets Ready", "requires": "All media generated or uploaded" } },
+    "W3": { "name": "Publishing", "phase": "Release & Final Assembly", "status": "future", "description": "Finalize sequences, sync audio with images, preview and export", "tools": ["Video-Free Player Editor (Sequencer)","Player Preview","Verifier","SCORM Exporter"], "output": "Deployable course package", "transition": { "name": "Deploy", "requires": "All constraints passed" } }
+  },
+  "views": { "dashboard": { "id": "dashboard", "name": "Dashboard", "workflow": "W1" }, "all-modules": { "id": "all-modules", "name": "View A: All Modules", "workflow": "W1" }, "hour-planner": { "id": "hour-planner", "name": "View B: Hour Planner", "workflow": "W1" }, "course-overview": { "id": "course-overview", "name": "View C: Course Overview", "workflow": "W1" }, "director": { "id": "director", "name": "Director Mode", "workflow": "W2" }, "sequencer": { "id": "sequencer", "name": "Video-Free Player Editor", "workflow": "W3" }, "player-preview": { "id": "player-preview", "name": "Player Preview", "workflow": "W3" } },
+  "playerModes": { "video-free-basic": { "mediaType": "AUD+TXT", "description": "Audio + synchronized text overlay only", "assets": ["audio_file","tts_script"] }, "video-free-standard": { "mediaType": "AUD+IMG", "description": "Audio + timed image/PDF slides with text overlays", "assets": ["audio_file","image_sequence (from l5MediaSequence)"] }, "video": { "mediaType": "VID", "description": "Full video playback", "assets": ["video_file"] } },
+  "dataEndpoints": { "content": "/data/lms_content.json", "styleConfig": "/data/style_config.json", "integrityReport": "/data/integrity_report.json", "secrets": "/data/secrets.json" },
+  "localStorageKeys": { "lessonStatus": "lms-curriculum-{lessonId}", "hourPlan": "lms-hour-plan-{hourId}", "curriculum": "lms-curriculum", "timeline": "lms-timeline-{lessonId}", "mediaSequence": "lms-sequence-{lessonId}", "w1Locked": "lms-w1-locked", "w1LockDate": "lms-w1-lock-date", "w2Complete": "lms-w2-complete" }
+}

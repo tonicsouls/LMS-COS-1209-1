@@ -1,0 +1,533 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2025-12-08T17:00:00Z",
+  "source": "plan 1203/01_GENERATED_ASSETS/quizzes",
+  "quizzes": {
+    "hour1": {
+      "title": "Hour 1: Sanitation (§83.100)",
+      "description": "Test your knowledge of Texas sanitation definitions and requirements",
+      "passing_score": 70,
+      "questions": [
+        {
+          "id": "h1q1",
+          "question": "According to Texas law, what is the mandatory first step that must be completed *before* any tool can be legally disinfected?",
+          "answer": "Cleaning, which means washing with liquid soap and water, detergent, or antiseptics to remove all visible debris or residue. (16 TAC §83.100(2))",
+          "options": [
+            "Sterilization in an autoclave",
+            "Cleaning with soap and water to remove visible debris",
+            "Soaking in UV light for 10 minutes",
+            "Rinsing with alcohol"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h1q2",
+          "question": "What does the legal definition of 'Sanitize or sanitization' (16 TAC §83.100(9)) imply about the use of UV sanitizer cabinets in a salon?",
+          "answer": "It implies that UV sanitizer cabinets only 'reduce' microorganisms and are used for storage of *already disinfected* tools, not for primary disinfection.",
+          "options": [
+            "UV cabinets can replace chemical disinfection",
+            "UV cabinets sterilize tools completely",
+            "UV cabinets only reduce microorganisms and store already-disinfected tools",
+            "UV cabinets are no longer legal in Texas"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "h1q3",
+          "question": "What is the legal definition of 'Disinfect or disinfection' according to 16 TAC §83.100(3)?",
+          "answer": "The use of chemicals to destroy pathogens on implements and other non-porous surfaces to render an item safe for handling, use, and disposal.",
+          "options": [
+            "Using UV light to kill all bacteria",
+            "The use of chemicals to destroy pathogens on non-porous surfaces",
+            "Sterilizing in an autoclave for 30 minutes",
+            "Washing with soap and water only"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h1q4",
+          "question": "Why is 'Sterilize or sterilization' (16 TAC §83.100(8)) generally not required for cosmetology services in Texas?",
+          "answer": "Sterilization, which eliminates ALL forms of bacteria and microorganisms using an autoclave, is a medical standard and not required because cosmetology tools typically do not penetrate the skin deeply enough to warrant this level of decontamination.",
+          "options": [
+            "Sterilization is too expensive for salons",
+            "Cosmetology tools don't penetrate skin deeply enough to require it",
+            "Texas law prohibits autoclaves in salons",
+            "Sterilization damages most salon tools"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h1q5",
+          "question": "What is the precise recipe for a 'Low level disinfection' chlorine bleach solution, as defined in 16 TAC §83.100(1)(A)?",
+          "answer": "Add two teaspoons household (5.25%) bleach to one gallon water. Soak 10 minutes minimum.",
+          "options": [
+            "1 cup bleach to 1 gallon water, soak 5 minutes",
+            "2 teaspoons bleach to 1 gallon water, soak 10 minutes",
+            "1/3 cup bleach to 1 gallon water, soak 20 minutes",
+            "1 tablespoon bleach to 1 quart water, soak 15 minutes"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h1q6",
+          "question": "If a tool comes into contact with blood, what concentration of chlorine bleach solution is legally required for cleanup and disinfection?",
+          "answer": "5,000 ppm (parts per million), achieved by adding one and three-quarters (1 ¾) cups household (5.25%) bleach to one gallon water.",
+          "options": [
+            "100 ppm - 2 teaspoons per gallon",
+            "1,000 ppm - 1/3 cup per gallon",
+            "5,000 ppm - 1¾ cups per gallon",
+            "10,000 ppm - 3 cups per gallon"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "h1q7",
+          "question": "What two specific pieces of information must a product label display for it to be considered an 'EPA-registered' disinfectant compliant with 16 TAC §83.100(4)(A)?",
+          "answer": "It must have an EPA Registration Number and state that it is bactericidal, fungicidal, AND virucidal.",
+          "options": [
+            "Brand name and price",
+            "EPA Registration Number and bactericidal/fungicidal/virucidal claims",
+            "Manufacturer address and date of production",
+            "FDA approval number and usage instructions"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h1q8",
+          "question": "What is the legal classification for items like metal scissors, glass mixing bowls, or plastic combs, which are constructed of hard materials with smooth surfaces?",
+          "answer": "Multi-use items.",
+          "options": [
+            "Single-use items",
+            "Multi-use items",
+            "Disposable items",
+            "Sterilizable items"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h1q9",
+          "question": "If a product has an EPA registration number but is only labeled as 'bactericidal' and 'virucidal,' why is it still NOT compliant for salon use in Texas?",
+          "answer": "It must also be 'fungicidal' (kill fungi) to be compliant, as it needs to kill all three types of pathogens.",
+          "options": [
+            "It needs to also be tuberculocidal",
+            "It must also be fungicidal to be compliant",
+            "Texas requires FDA approval instead",
+            "The EPA number must be from 2020 or later"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h1q10",
+          "question": "According to 16 TAC §83.100(7), what characteristic of an item typically designates it as a 'Single-use item,' and what is its fate after one use?",
+          "answer": "It is porous, made of cloth, wood, or other absorbent materials. It must be discarded after one use.",
+          "options": [
+            "It is metal and must be sterilized",
+            "It is porous/absorbent and must be discarded after one use",
+            "It is plastic and can be sanitized",
+            "It is glass and requires special disposal"
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    "hour2": {
+      "title": "Hour 2: Human Trafficking Awareness",
+      "description": "DHS Blue Campaign content - recognizing and reporting human trafficking",
+      "passing_score": 70,
+      "external_content_notice": "75% of this hour uses official DHS Blue Campaign materials from https://www.dhs.gov/blue-campaign",
+      "questions": [
+        {
+          "id": "h2q1",
+          "question": "What is the legal definition of Human Trafficking, according to the DHS Blue Campaign?",
+          "answer": "The use of force, fraud, or coercion to obtain some type of labor or commercial sex act.",
+          "options": [
+            "Illegal border crossing only",
+            "The use of force, fraud, or coercion to obtain labor or sex acts",
+            "Any form of illegal employment",
+            "Smuggling people across state lines"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h2q2",
+          "question": "Why are Texas Cosmetology professionals considered a 'vital line of defense' against human trafficking?",
+          "answer": "They have unique, one-on-one contact and build trust with clients, making them likely to observe signs of trafficking that others might miss.",
+          "options": [
+            "They work near airports and bus stations",
+            "They have one-on-one contact and build trust with clients",
+            "They are required to check client IDs",
+            "They receive special law enforcement training"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h2q3",
+          "question": "What is the official, state-mandated source for all human trafficking awareness training content for Texas cosmetologists?",
+          "answer": "The DHS Blue Campaign.",
+          "options": [
+            "Texas Department of Public Safety",
+            "FBI Human Trafficking Division",
+            "The DHS Blue Campaign",
+            "National Center for Missing & Exploited Children"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "h2q4",
+          "question": "A client comes in with an older companion who answers all questions for them, holds their money, and doesn't allow them to speak freely. What type of trafficking indicator is this?",
+          "answer": "A Situational Indicator.",
+          "options": [
+            "A Physical Indicator",
+            "A Behavioral Indicator",
+            "A Situational Indicator",
+            "A Verbal Indicator"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "h2q5",
+          "question": "You notice your client seems unusually fearful, avoids eye contact, and gives rehearsed, one-word answers. What type of trafficking indicator is this?",
+          "answer": "A Behavioral Indicator.",
+          "options": [
+            "A Physical Indicator",
+            "A Behavioral Indicator",
+            "A Situational Indicator",
+            "A Medical Indicator"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h2q6",
+          "question": "You observe unexplained bruises, scars, or a distinctive tattoo that looks like a symbol or barcode on a client. What type of trafficking indicator is this?",
+          "answer": "A Physical Indicator (specifically, branding tattoos are a critical sign).",
+          "options": [
+            "A Physical Indicator",
+            "A Behavioral Indicator",
+            "A Situational Indicator",
+            "An Environmental Indicator"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "h2q7",
+          "question": "If you suspect a client is a victim of human trafficking, what is your primary legal and ethical action?",
+          "answer": "To safely and discreetly Report your suspicion to the National Human Trafficking Hotline.",
+          "options": [
+            "Confront the suspected trafficker immediately",
+            "Call 911 and detain the client",
+            "Safely and discreetly report to the National Hotline",
+            "Take photos for evidence"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "h2q8",
+          "question": "What two actions should you absolutely NOT take if you suspect human trafficking?",
+          "answer": "Do NOT confront the suspected trafficker, and do NOT attempt to rescue the client yourself.",
+          "options": [
+            "Call 911 and document the situation",
+            "Confront the trafficker and attempt rescue yourself",
+            "Report to the hotline and continue service normally",
+            "Provide the hotline number and empathize with the client"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h2q9",
+          "question": "What is the phone number for the National Human Trafficking Hotline?",
+          "answer": "1-888-373-7888.",
+          "options": [
+            "1-800-799-7233",
+            "1-888-373-7888",
+            "1-800-656-4673",
+            "911"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h2q10",
+          "question": "True or False: Texas law requires you to investigate and confirm human trafficking before you make a report to the authorities.",
+          "answer": "False. Your role is to recognize indicators and report your suspicion; investigation is handled by trained professionals.",
+          "options": [
+            "True - you must have proof before reporting",
+            "False - report suspicions and let professionals investigate"
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    "hour3": {
+      "title": "Hour 3: Texas Laws, Ethics & Mental Health",
+      "description": "Texas Occupations Code Chapter 1603, professional ethics, and mental health awareness",
+      "passing_score": 70,
+      "questions": [
+        {
+          "id": "h3q1",
+          "question": "What Texas document forms the legal foundation for the entire cosmetology profession, defining who needs a license and what services are covered?",
+          "answer": "Texas Occupations Code Chapter 1603.",
+          "options": [
+            "Texas Administrative Code Chapter 83",
+            "Texas Occupations Code Chapter 1603",
+            "TDLR Licensing Manual",
+            "Texas Health and Safety Code"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h3q2",
+          "question": "If someone practices cosmetology for compensation without a license, what are the potential consequences?",
+          "answer": "Criminal charges, fines up to $5,000 per day, and cease/desist orders. (Texas Occupations Code §1603.0011(d))",
+          "options": [
+            "A warning letter only",
+            "Criminal charges, fines up to $5,000 per day, and cease/desist orders",
+            "A 30-day suspension",
+            "Required to take a makeup exam"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h3q3",
+          "question": "According to Chapter 1603, what is the *only* service that legally separates a Barber license from a Cosmetology license?",
+          "answer": "Shaving a person's face, neck, mustache, or beard with a straight-razor. (Texas Occupations Code §1603.0011(b))",
+          "options": [
+            "Cutting men's hair",
+            "Using clippers on the neckline",
+            "Shaving with a straight-razor",
+            "Applying hair color"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "h3q4",
+          "question": "Where must a cosmetologist's license be displayed in a salon?",
+          "answer": "In plain public view at their workstation, visible to clients.",
+          "options": [
+            "In the manager's office",
+            "In a binder at the front desk",
+            "In plain public view at their workstation",
+            "On file with TDLR only"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "h3q5",
+          "question": "If a client tells you they are severely stressed and asks you to recommend a medication, why is it unethical and illegal to do so?",
+          "answer": "Recommending specific medications is outside your cosmetology scope of practice and constitutes practicing medicine without a license, which is dangerous and illegal.",
+          "options": [
+            "You might get the brand name wrong",
+            "It's outside your scope and constitutes practicing medicine illegally",
+            "The salon doesn't sell medications",
+            "Your insurance wouldn't cover it"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h3q6",
+          "question": "True or False: You can legally work in an establishment with your personal cosmetology license, even if the establishment itself does not have a license.",
+          "answer": "False. Both the individual and the establishment must be licensed. (Texas Occupations Code §1603.001(4))",
+          "options": [
+            "True - personal license is sufficient",
+            "False - both individual and establishment must be licensed"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h3q7",
+          "question": "According to Chapter 1603, what is a key ethical responsibility of a 'Manager' in a salon setting?",
+          "answer": "To create a supportive, healthy work environment and maintain compliant, safe, ethical operations, including addressing employee mental health struggles with support rather than just discipline.",
+          "options": [
+            "To maximize profit above all else",
+            "To create a supportive environment and maintain safe, ethical operations",
+            "To handle all client complaints personally",
+            "To work more hours than any employee"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h3q8",
+          "question": "What is the 3-digit number for the National Suicide & Crisis Lifeline, a critical resource for mental health support?",
+          "answer": "988.",
+          "options": [
+            "211",
+            "311",
+            "911",
+            "988"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "h3q9",
+          "question": "Skipping required Continuing Education (CE) hours can lead to what serious consequence?",
+          "answer": "Practicing on an expired license, which is illegal and can result in significant fines ($500-$5,000), criminal charges, and potential license revocation.",
+          "options": [
+            "A friendly reminder from TDLR",
+            "Automatic 6-month extension",
+            "Illegal practice, fines up to $5,000, and potential license revocation",
+            "Required attendance at one makeup class"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "h3q10",
+          "question": "True or False: Providing mental health resources for yourself and your clients is considered an ethical practice that benefits the licensee.",
+          "answer": "True. Ethical professionals commit to lifelong learning and holistic well-being for themselves and their community, which includes mental health support.",
+          "options": [
+            "True - it benefits the licensee and community",
+            "False - mental health is outside our scope"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    "hour4": {
+      "title": "Hour 4: Texas Rules, Ethics & Mental Health",
+      "description": "16 TAC Chapter 83 §83.101-114, practical rule application, and self-care",
+      "passing_score": 70,
+      "questions": [
+        {
+          "id": "h4q1",
+          "question": "According to 16 TAC §83.101, what two types of chemicals are legally mandated for disinfecting multi-use equipment in a salon?",
+          "answer": "An EPA-registered bactericidal, fungicidal, and virucidal disinfectant OR a chlorine bleach solution.",
+          "options": [
+            "Hydrogen peroxide or rubbing alcohol",
+            "EPA-registered disinfectant OR chlorine bleach solution",
+            "Essential oils or natural sanitizers",
+            "Hand sanitizer or soap solution"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h4q2",
+          "question": "What critical personal hygiene practice is legally required between every client, and after activities like eating or using the restroom? (16 TAC §83.102)",
+          "answer": "Washing hands with soap and water.",
+          "options": [
+            "Changing gloves",
+            "Washing hands with soap and water",
+            "Applying hand lotion",
+            "Using a UV light on hands"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h4q3",
+          "question": "According to 16 TAC §83.103, what is the *minimum* contact time required for most disinfectants to effectively destroy pathogens on tools?",
+          "answer": "10 minutes (or the manufacturer's specified time).",
+          "options": [
+            "5 minutes",
+            "10 minutes",
+            "15 minutes",
+            "30 minutes"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h4q4",
+          "question": "What is a key strategy for managing workplace stress and preventing burnout in cosmetology professionals?",
+          "answer": "Setting healthy boundaries (time, emotional, physical) and practicing self-care techniques.",
+          "options": [
+            "Working more hours to make more money",
+            "Ignoring personal needs during work hours",
+            "Setting healthy boundaries and practicing self-care",
+            "Avoiding all difficult clients"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "h4q5",
+          "question": "According to 16 TAC §83.106, where must soiled linens and towels be stored?",
+          "answer": "In a closed, covered container, separate from clean items.",
+          "options": [
+            "In an open basket for easy access",
+            "Mixed with clean towels until laundry day",
+            "In a closed, covered container separate from clean items",
+            "On the floor near the washing machine"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "h4q6",
+          "question": "What specific prohibited practice involves re-inserting a used applicator or tool into a container of product, potentially spreading contamination? (16 TAC §83.109)",
+          "answer": "Double-dipping.",
+          "options": [
+            "Cross-contamination",
+            "Double-dipping",
+            "Product sharing",
+            "Tool recycling"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h4q7",
+          "question": "In the event of a blood spill on a salon surface, what concentration of chlorine bleach solution is legally required for cleanup and disinfection? (16 TAC §83.111)",
+          "answer": "5,000 ppm (parts per million), or a 10% bleach solution.",
+          "options": [
+            "100 ppm (0.01%)",
+            "1,000 ppm (0.1%)",
+            "5,000 ppm (10%)",
+            "10,000 ppm (100%)"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "h4q8",
+          "question": "When practicing trauma-informed care in a salon, what is a crucial verbal action you should always take before touching a client?",
+          "answer": "Ask for their permission.",
+          "options": [
+            "Tell them exactly what you're going to do",
+            "Ask for their permission",
+            "Explain the products you'll use",
+            "Show them your license"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "h4q9",
+          "question": "If you receive a Notice of Violation from TDLR for an expired CE certificate, what should be your immediate response to avoid escalating penalties? (16 TAC §83.113)",
+          "answer": "Respond promptly to the notice and correct the violation within the given deadline.",
+          "options": [
+            "Ignore it - they'll send another one",
+            "Hire a lawyer immediately",
+            "Respond promptly and correct the violation within the deadline",
+            "Close your salon temporarily"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "h4q10",
+          "question": "What is the 3-digit number for the National Suicide & Crisis Lifeline, a vital resource for immediate mental health support?",
+          "answer": "988.",
+          "options": [
+            "211",
+            "411",
+            "911",
+            "988"
+          ],
+          "correct_index": 3
+        }
+      ]
+    }
+  },
+  "resources": {
+    "national_hotlines": {
+      "human_trafficking": {
+        "name": "National Human Trafficking Hotline",
+        "phone": "1-888-373-7888",
+        "text": "233733 (BEFREE)"
+      },
+      "crisis": {
+        "name": "National Suicide & Crisis Lifeline",
+        "phone": "988"
+      },
+      "local_services": {
+        "name": "Texas 2-1-1",
+        "phone": "211"
+      }
+    },
+    "external_content": {
+      "hour2": {
+        "dhs_blue_campaign": "https://www.dhs.gov/blue-campaign",
+        "note": "All human trafficking education content MUST come from the DHS Blue Campaign per TDLR requirements"
+      }
+    }
+  }
+}

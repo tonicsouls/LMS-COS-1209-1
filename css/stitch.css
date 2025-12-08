@@ -1,0 +1,1953 @@
+/* ========================================
+   STITCH-INSPIRED STYLING V2 - GLOBAL THEMES
+   Extracted from Stitch designs for LMS
+   ======================================== */
+
+/* ========================================
+   THEME 1: STITCH DARK (Default)
+   Primary: #e9445f | Background: #181112
+   ======================================== */
+:root,
+[data-theme="stitch-dark"] {
+    /* Primary Colors */
+    --theme-primary: #e9445f;
+    --theme-primary-hover: #d13b54;
+    --theme-primary-20: rgba(233, 68, 95, 0.2);
+    --theme-primary-50: rgba(233, 68, 95, 0.5);
+
+    /* Background Surfaces */
+    --theme-bg: #181112;
+    --theme-surface: #211114;
+    --theme-surface-elevated: #2a1a1d;
+
+    /* Borders */
+    --theme-border: #38292b;
+    --theme-border-subtle: #533c40;
+    --theme-border-muted: rgba(255, 255, 255, 0.1);
+
+    /* Text Colors */
+    --theme-text: #ffffff;
+    --theme-text-secondary: #b89da2;
+    --theme-text-muted: rgba(255, 255, 255, 0.7);
+    --theme-text-disabled: rgba(255, 255, 255, 0.4);
+
+    /* Status Colors */
+    --theme-success: #0bda92;
+    --theme-warning: #fa7c38;
+    --theme-error: #ff4444;
+
+    /* Accents */
+    --theme-accent-blue: #2b8cee;
+    --theme-accent-purple: #8b5cf6;
+}
+
+/* ========================================
+   THEME 2: PAPYRUS (Cream/Gold/Warm)
+   ======================================== */
+[data-theme="papyrus"] {
+    /* Primary Colors */
+    --theme-primary: #c4a35a;
+    --theme-primary-hover: #b8963d;
+    --theme-primary-20: rgba(196, 163, 90, 0.2);
+    --theme-primary-50: rgba(196, 163, 90, 0.5);
+
+    /* Background Surfaces - Papyrus Tint */
+    --theme-bg: #f5f0e1;
+    --theme-surface: #ebe6d7;
+    --theme-surface-elevated: #e0dbcc;
+
+    /* Borders */
+    --theme-border: #d4cfc0;
+    --theme-border-subtle: #c9c4b5;
+    --theme-border-muted: rgba(0, 0, 0, 0.1);
+
+    /* Text Colors */
+    --theme-text: #2d2a26;
+    --theme-text-secondary: #5d5a56;
+    --theme-text-muted: rgba(45, 42, 38, 0.7);
+    --theme-text-disabled: rgba(45, 42, 38, 0.4);
+
+    /* Status Colors */
+    --theme-success: #4d7c0f;
+    --theme-warning: #b45309;
+    --theme-error: #b91c1c;
+
+    /* Accents */
+    --theme-accent-blue: #1e40af;
+    --theme-accent-purple: #7c3aed;
+}
+
+/* ========================================
+   THEME 3: FUSCHIA (Pink/Purple/Black)
+   ======================================== */
+[data-theme="fuschia"] {
+    /* Primary Colors */
+    --theme-primary: #d946ef;
+    --theme-primary-hover: #c026d3;
+    --theme-primary-20: rgba(217, 70, 239, 0.2);
+    --theme-primary-50: rgba(217, 70, 239, 0.5);
+
+    /* Background Surfaces */
+    --theme-bg: #0a0a0a;
+    --theme-surface: #18181b;
+    --theme-surface-elevated: #27272a;
+
+    /* Borders */
+    --theme-border: #3f3f46;
+    --theme-border-subtle: #52525b;
+    --theme-border-muted: rgba(255, 255, 255, 0.1);
+
+    /* Text Colors */
+    --theme-text: #fafafa;
+    --theme-text-secondary: #a1a1aa;
+    --theme-text-muted: rgba(250, 250, 250, 0.7);
+    --theme-text-disabled: rgba(250, 250, 250, 0.4);
+
+    /* Status Colors */
+    --theme-success: #22c55e;
+    --theme-warning: #f59e0b;
+    --theme-error: #ef4444;
+
+    /* Accents */
+    --theme-accent-blue: #3b82f6;
+    --theme-accent-purple: #a855f7;
+}
+
+/* ========================================
+   LEGACY VARIABLE MAPPING (Backwards Compat)
+   ======================================== */
+:root {
+    --stitch-primary: var(--theme-primary);
+    --stitch-primary-hover: var(--theme-primary-hover);
+    --stitch-primary-20: var(--theme-primary-20);
+    --stitch-primary-50: var(--theme-primary-50);
+    --stitch-bg-dark: var(--theme-bg);
+    --stitch-surface: var(--theme-surface);
+    --stitch-surface-elevated: var(--theme-surface-elevated);
+    --stitch-border: var(--theme-border);
+    --stitch-border-subtle: var(--theme-border-subtle);
+    --stitch-border-white-10: var(--theme-border-muted);
+    --stitch-text-primary: var(--theme-text);
+    --stitch-text-secondary: var(--theme-text-secondary);
+    --stitch-text-muted: var(--theme-text-muted);
+    --stitch-text-disabled: var(--theme-text-disabled);
+    --stitch-success: var(--theme-success);
+    --stitch-warning: var(--theme-warning);
+    --stitch-error: var(--theme-error);
+
+    /* Spacing */
+    --stitch-radius-sm: 0.25rem;
+    --stitch-radius-md: 0.5rem;
+    --stitch-radius-lg: 0.75rem;
+    --stitch-radius-xl: 1rem;
+    --stitch-radius-full: 9999px;
+
+    /* Shadows */
+    --stitch-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --stitch-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --stitch-shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* ========================================
+   DARK THEME APPLICATION OVERRIDES
+   Apply Stitch dark theme to existing HTML
+   ======================================== */
+.stitch-body {
+    background: var(--stitch-bg-dark) !important;
+    color: var(--stitch-text-primary) !important;
+    font-family: 'Inter', sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.stitch-dark {
+    background: var(--stitch-bg-dark) !important;
+}
+
+/* Sidebar Override */
+.stitch-dark .sidebar {
+    background: var(--stitch-surface) !important;
+    border-right: 1px solid var(--stitch-border) !important;
+}
+
+.stitch-dark .sidebar-header {
+    background: transparent !important;
+    border-bottom: 1px solid var(--stitch-border) !important;
+    color: var(--stitch-text-primary) !important;
+}
+
+.stitch-dark .sidebar h2 {
+    color: var(--stitch-text-primary) !important;
+}
+
+/* Top Bar Override */
+.stitch-dark .top-bar {
+    background: var(--stitch-surface) !important;
+    border-bottom: 1px solid var(--stitch-border) !important;
+}
+
+.stitch-dark .breadcrumb {
+    color: var(--stitch-text-secondary) !important;
+}
+
+.stitch-dark .nav-btn {
+    background: var(--stitch-surface-elevated) !important;
+    color: var(--stitch-text-primary) !important;
+    border: 1px solid var(--stitch-border) !important;
+    border-radius: var(--stitch-radius-lg) !important;
+    padding: 0.5rem 1rem !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.stitch-dark .nav-btn:hover:not(:disabled) {
+    background: var(--stitch-primary-20) !important;
+    border-color: var(--stitch-primary) !important;
+}
+
+.stitch-dark .nav-btn:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+}
+
+/* Content Area */
+.stitch-dark .content-area {
+    background: var(--stitch-bg-dark) !important;
+}
+
+.stitch-dark .content-display {
+    background: var(--stitch-bg-dark) !important;
+}
+
+/* Dashboard Override */
+.stitch-dark .dashboard {
+    background: var(--stitch-bg-dark) !important;
+    color: var(--stitch-text-primary) !important;
+}
+
+.stitch-dark .dashboard h1 {
+    color: var(--stitch-text-primary) !important;
+}
+
+.stitch-dark .dashboard-subtitle {
+    color: var(--stitch-text-secondary) !important;
+}
+
+/* Status Cards */
+.stitch-dark .status-card {
+    background: var(--stitch-surface) !important;
+    border: 1px solid var(--stitch-border) !important;
+    border-radius: var(--stitch-radius-xl) !important;
+    padding: 1.5rem !important;
+}
+
+.stitch-dark .main-status {
+    background: linear-gradient(135deg, var(--stitch-surface) 0%, var(--stitch-surface-elevated) 100%) !important;
+}
+
+.stitch-dark .status-header h3 {
+    color: var(--stitch-text-primary) !important;
+}
+
+.stitch-dark .status-percent {
+    color: var(--stitch-success) !important;
+    font-size: 2rem !important;
+    font-weight: 800 !important;
+}
+
+/* Progress Bars */
+.stitch-dark .progress-bar {
+    background: var(--stitch-border) !important;
+    border-radius: var(--stitch-radius-full) !important;
+    overflow: hidden !important;
+    height: 10px !important;
+}
+
+.stitch-dark .progress-fill {
+    background: linear-gradient(90deg, var(--stitch-success), #0bda92cc) !important;
+    border-radius: var(--stitch-radius-full) !important;
+    transition: width 0.5s ease !important;
+}
+
+.stitch-dark .mini-progress {
+    background: var(--stitch-border) !important;
+    border-radius: var(--stitch-radius-full) !important;
+    height: 4px !important;
+}
+
+.stitch-dark .mini-fill {
+    background: var(--stitch-success) !important;
+    border-radius: var(--stitch-radius-full) !important;
+}
+
+/* Status Grid */
+.stitch-dark .status-grid {
+    display: grid !important;
+    gap: 1rem !important;
+}
+
+.stitch-dark .status-icon {
+    font-size: 2rem !important;
+}
+
+.stitch-dark .status-info h4 {
+    color: var(--stitch-text-primary) !important;
+    font-weight: 600 !important;
+}
+
+.stitch-dark .status-info p {
+    color: var(--stitch-text-secondary) !important;
+}
+
+/* Section Headers */
+.stitch-dark .section-label {
+    color: var(--stitch-primary) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Action Buttons in Dashboard */
+.stitch-dark .action-btn,
+.stitch-dark .workflow-btn {
+    background: var(--stitch-surface-elevated) !important;
+    color: var(--stitch-text-primary) !important;
+    border: 1px solid var(--stitch-border) !important;
+    border-radius: var(--stitch-radius-lg) !important;
+    padding: 0.75rem 1.5rem !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+}
+
+.stitch-dark .action-btn:hover,
+.stitch-dark .workflow-btn:hover {
+    background: var(--stitch-primary-20) !important;
+    border-color: var(--stitch-primary) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Primary Buttons */
+.stitch-dark .btn-primary,
+.stitch-dark .proceed-btn {
+    background: var(--stitch-primary) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: var(--stitch-radius-lg) !important;
+    padding: 0.75rem 1.5rem !important;
+    font-weight: 700 !important;
+}
+
+.stitch-dark .btn-primary:hover,
+.stitch-dark .proceed-btn:hover {
+    background: var(--stitch-primary-hover) !important;
+}
+
+/* Nav Menu Items */
+.stitch-dark .nav-menu .hour-item {
+    background: transparent !important;
+    color: var(--stitch-text-secondary) !important;
+    border-radius: var(--stitch-radius-md) !important;
+    transition: all 0.2s ease !important;
+}
+
+.stitch-dark .nav-menu .hour-item:hover {
+    background: var(--stitch-surface-elevated) !important;
+    color: var(--stitch-text-primary) !important;
+}
+
+.stitch-dark .nav-menu .hour-item.active {
+    background: var(--stitch-primary-20) !important;
+    color: var(--stitch-primary) !important;
+    border-left: 3px solid var(--stitch-primary) !important;
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+.stitch-body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--stitch-bg-dark);
+    color: var(--stitch-text-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ========================================
+   CARD COMPONENTS
+   ======================================== */
+.stitch-card {
+    background: var(--stitch-bg-dark);
+    border: 1px solid var(--stitch-border-white-10);
+    border-radius: var(--stitch-radius-xl);
+    padding: 1.5rem;
+}
+
+.stitch-card-elevated {
+    background: linear-gradient(135deg, var(--stitch-surface) 0%, var(--stitch-bg-dark) 100%);
+    border: 1px solid var(--stitch-border);
+    border-radius: var(--stitch-radius-xl);
+    padding: 1.5rem;
+}
+
+.stitch-card:hover {
+    border-color: var(--stitch-primary);
+}
+
+/* ========================================
+   BUTTON COMPONENTS
+   ======================================== */
+.stitch-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    min-width: 84px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    border-radius: var(--stitch-radius-lg);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    outline: none;
+}
+
+.stitch-btn-primary {
+    background: var(--stitch-primary);
+    color: white;
+}
+
+.stitch-btn-primary:hover {
+    background: var(--stitch-primary-hover);
+    box-shadow: var(--stitch-shadow-md);
+}
+
+.stitch-btn-secondary {
+    background: var(--stitch-border);
+    color: white;
+}
+
+.stitch-btn-secondary:hover {
+    background: var(--stitch-border-subtle);
+}
+
+.stitch-btn-ghost {
+    background: transparent;
+    color: var(--stitch-text-muted);
+    border: 1px solid var(--stitch-border);
+}
+
+.stitch-btn-ghost:hover {
+    background: var(--stitch-border-white-10);
+    color: white;
+}
+
+.stitch-btn-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    min-width: 2.5rem;
+    padding: 0;
+    border-radius: var(--stitch-radius-lg);
+}
+
+.stitch-btn-circle {
+    width: 3rem;
+    height: 3rem;
+    min-width: 3rem;
+    padding: 0;
+    border-radius: var(--stitch-radius-full);
+}
+
+.stitch-btn:disabled {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--stitch-text-disabled);
+    cursor: not-allowed;
+}
+
+/* ========================================
+   PROGRESS BARS
+   ======================================== */
+.stitch-progress {
+    width: 100%;
+    height: 0.5rem;
+    background: var(--stitch-border-white-10);
+    border-radius: var(--stitch-radius-full);
+    overflow: hidden;
+}
+
+.stitch-progress-fill {
+    height: 100%;
+    background: var(--stitch-primary);
+    border-radius: var(--stitch-radius-full);
+    transition: width 0.3s ease;
+}
+
+.stitch-progress-lg {
+    height: 0.625rem;
+}
+
+/* ========================================
+   FORM INPUTS
+   ======================================== */
+.stitch-input {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    background: var(--stitch-border);
+    border: 1px solid var(--stitch-border-subtle);
+    border-radius: var(--stitch-radius-lg);
+    color: var(--stitch-text-primary);
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stitch-input:focus {
+    border-color: var(--stitch-primary);
+    box-shadow: 0 0 0 2px var(--stitch-primary-20);
+}
+
+.stitch-input::placeholder {
+    color: var(--stitch-text-secondary);
+}
+
+.stitch-textarea {
+    resize: vertical;
+    min-height: 6rem;
+}
+
+.stitch-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23b89da2' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    padding-right: 2.5rem;
+}
+
+/* ========================================
+   SIDEBAR NAVIGATION
+   ======================================== */
+.stitch-sidebar {
+    width: 16rem;
+    background: var(--stitch-bg-dark);
+    border-right: 1px solid var(--stitch-border-white-10);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.stitch-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--stitch-radius-lg);
+    cursor: pointer;
+    transition: background 0.2s ease;
+    color: var(--stitch-text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.stitch-nav-item:hover {
+    background: var(--stitch-border-white-10);
+    color: white;
+}
+
+.stitch-nav-item.active {
+    background: var(--stitch-primary-20);
+    color: var(--stitch-primary);
+}
+
+.stitch-nav-item .icon {
+    font-size: 1.25rem;
+}
+
+/* ========================================
+   HEADER/TOP BAR
+   ======================================== */
+.stitch-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.5rem;
+    background: rgba(24, 17, 18, 0.8);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--stitch-border-white-10);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.stitch-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--stitch-text-secondary);
+}
+
+.stitch-breadcrumb a {
+    color: var(--stitch-text-secondary);
+    text-decoration: none;
+}
+
+.stitch-breadcrumb a:hover {
+    color: white;
+}
+
+.stitch-breadcrumb .current {
+    color: white;
+}
+
+/* ========================================
+   PLAYER COMPONENTS
+   ======================================== */
+.stitch-player-container {
+    background: var(--stitch-border);
+    border-radius: var(--stitch-radius-lg);
+    padding: 1rem 1.5rem;
+}
+
+.stitch-player-stage {
+    aspect-ratio: 16 / 9;
+    background: black;
+    border-radius: var(--stitch-radius-lg);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.stitch-player-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.5rem;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, transparent 100%);
+}
+
+.stitch-player-overlay h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+}
+
+.stitch-player-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.625rem 0;
+    border-top: 1px solid var(--stitch-border);
+}
+
+.stitch-player-play-btn {
+    width: 3.5rem;
+    height: 3.5rem;
+    background: var(--stitch-primary);
+    color: white;
+    border-radius: var(--stitch-radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.2s;
+}
+
+.stitch-player-play-btn:hover {
+    opacity: 0.8;
+}
+
+.stitch-player-scrubber {
+    flex: 1;
+    height: 0.375rem;
+    background: var(--stitch-border);
+    border-radius: var(--stitch-radius-full);
+    position: relative;
+    cursor: pointer;
+}
+
+.stitch-player-scrubber-fill {
+    height: 100%;
+    background: var(--stitch-primary);
+    border-radius: var(--stitch-radius-full);
+    position: relative;
+}
+
+.stitch-player-scrubber-handle {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translate(50%, -50%);
+    width: 0.875rem;
+    height: 0.875rem;
+    background: white;
+    border-radius: var(--stitch-radius-full);
+    box-shadow: var(--stitch-shadow-sm);
+}
+
+.stitch-player-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--stitch-text-secondary);
+}
+
+/* ========================================
+   TIMELINE EDITOR (W3)
+   ======================================== */
+.stitch-timeline-container {
+    background: var(--stitch-bg-dark);
+    border-radius: var(--stitch-radius-lg);
+    padding: 1rem;
+    min-height: 250px;
+}
+
+.stitch-waveform {
+    width: 100%;
+    height: 4rem;
+    background: linear-gradient(90deg,
+            var(--stitch-primary-20) 0%,
+            var(--stitch-primary-50) 25%,
+            var(--stitch-primary-20) 50%,
+            var(--stitch-primary-50) 75%,
+            var(--stitch-primary-20) 100%);
+    border-radius: var(--stitch-radius-sm);
+    margin-bottom: 0.5rem;
+}
+
+.stitch-timeline-track {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    position: relative;
+    border-top: 1px solid var(--stitch-border);
+    padding-top: 0.5rem;
+}
+
+.stitch-timeline-playhead {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--stitch-primary);
+    z-index: 10;
+}
+
+.stitch-timeline-slide {
+    height: 4rem;
+    border-radius: var(--stitch-radius-lg);
+    background: var(--stitch-border);
+    display: flex;
+    align-items: center;
+    padding: 0.25rem;
+    cursor: grab;
+}
+
+.stitch-timeline-slide.selected {
+    background: var(--stitch-primary-20);
+    border: 2px solid var(--stitch-primary);
+}
+
+.stitch-timeline-slide-thumb {
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    background-size: cover;
+    background-position: center;
+    border-radius: var(--stitch-radius-sm);
+}
+
+/* ========================================
+   ASSET LIBRARY PANEL
+   ======================================== */
+.stitch-asset-panel {
+    background: var(--stitch-bg-dark);
+    border-radius: var(--stitch-radius-lg);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.stitch-upload-zone {
+    border: 2px dashed var(--stitch-border-subtle);
+    border-radius: var(--stitch-radius-lg);
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+}
+
+.stitch-upload-zone .icon {
+    font-size: 3rem;
+    color: var(--stitch-border-subtle);
+}
+
+.stitch-upload-zone h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.stitch-upload-zone p {
+    font-size: 0.875rem;
+    color: var(--stitch-text-secondary);
+    margin: 0;
+}
+
+.stitch-asset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.stitch-asset-thumb {
+    aspect-ratio: 16 / 9;
+    background-size: cover;
+    background-position: center;
+    border-radius: var(--stitch-radius-lg);
+    border: 2px solid transparent;
+    cursor: grab;
+    transition: border-color 0.2s ease;
+}
+
+.stitch-asset-thumb:hover {
+    border-color: var(--stitch-primary);
+}
+
+/* ========================================
+   INSPECTOR PANEL
+   ======================================== */
+.stitch-inspector {
+    background: var(--stitch-bg-dark);
+    border-radius: var(--stitch-radius-lg);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.stitch-inspector-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.stitch-inspector-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.stitch-inspector-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--stitch-text-secondary);
+}
+
+.stitch-position-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.stitch-position-btn {
+    aspect-ratio: 1;
+    background: var(--stitch-border);
+    border: none;
+    border-radius: var(--stitch-radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--stitch-text-secondary);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.stitch-position-btn:hover {
+    background: var(--stitch-border-subtle);
+}
+
+.stitch-position-btn.active {
+    background: var(--stitch-primary);
+    color: white;
+}
+
+/* ========================================
+   STATS GRID (Dashboard)
+   ======================================== */
+.stitch-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.stitch-stat-card {
+    background: var(--stitch-bg-dark);
+    border: 1px solid var(--stitch-border-white-10);
+    border-radius: var(--stitch-radius-xl);
+    padding: 1.5rem;
+}
+
+.stitch-stat-label {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--stitch-text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.stitch-stat-value {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: white;
+    line-height: 1;
+}
+
+.stitch-stat-change {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-left: 0.5rem;
+}
+
+.stitch-stat-change.positive {
+    color: var(--stitch-success);
+}
+
+.stitch-stat-change.negative {
+    color: var(--stitch-warning);
+}
+
+/* ========================================
+   WORKSPACE SECTIONS (W1/W2/W3)
+   ======================================== */
+.stitch-workspace-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.stitch-workspace-card {
+    background: var(--stitch-bg-dark);
+    border: 1px solid var(--stitch-border-white-10);
+    border-radius: var(--stitch-radius-xl);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.stitch-workspace-card.disabled {
+    opacity: 0.6;
+}
+
+.stitch-workspace-card h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.stitch-workspace-card p {
+    font-size: 0.875rem;
+    color: var(--stitch-text-secondary);
+    flex-grow: 1;
+}
+
+.stitch-workspace-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.stitch-workspace-buttons .stitch-btn {
+    flex: 1;
+}
+
+/* ========================================
+   DIRECTOR MODE - MULTI-TRACK TIMELINE
+   ======================================== */
+.stitch-director-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--stitch-bg-dark);
+}
+
+.stitch-director-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.stitch-director-timeline {
+    height: 280px;
+    background: var(--stitch-surface);
+    border-top: 1px solid var(--stitch-border);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Time Ruler */
+.stitch-time-ruler {
+    position: relative;
+    height: 1.5rem;
+    display: flex;
+    color: var(--stitch-text-secondary);
+    font-size: 0.75rem;
+}
+
+.stitch-time-ruler-labels {
+    display: flex;
+    flex: 1;
+    margin-left: 5rem;
+}
+
+.stitch-time-mark {
+    flex: 1;
+    border-left: 1px solid var(--stitch-border);
+    padding-left: 0.375rem;
+    padding-top: 0.25rem;
+}
+
+/* Playhead */
+.stitch-playhead {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--stitch-primary);
+    z-index: 20;
+}
+
+.stitch-playhead::before {
+    content: '';
+    position: absolute;
+    top: -0.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1.25rem;
+    height: 1.25rem;
+    background: var(--stitch-primary);
+    border-radius: 50%;
+    border: 2px solid var(--stitch-bg-dark);
+}
+
+/* Track Container */
+.stitch-tracks {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    overflow: hidden;
+}
+
+/* Individual Track Row */
+.stitch-track {
+    display: flex;
+    gap: 0.5rem;
+    height: 33%;
+}
+
+.stitch-track-label {
+    width: 5rem;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--stitch-text-secondary);
+    background: var(--stitch-bg-dark);
+    border-radius: var(--stitch-radius-lg);
+}
+
+.stitch-track-content {
+    flex: 1;
+    background: var(--stitch-bg-dark);
+    border-radius: var(--stitch-radius-lg);
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0.25rem;
+}
+
+/* Audio Track Waveform */
+.stitch-track-audio .stitch-track-content {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40'%3E%3Cpath d='M0,20 Q10,5 20,20 T40,20 T60,20 T80,20 T100,20 T120,20 T140,20 T160,20 T180,20 T200,20' stroke='%23e9445f' stroke-width='2' fill='none' opacity='0.5'/%3E%3C/svg%3E") repeat-x center;
+    background-color: var(--stitch-bg-dark);
+}
+
+/* Clip/Segment on track */
+.stitch-clip {
+    position: absolute;
+    height: calc(100% - 0.5rem);
+    border-radius: var(--stitch-radius-md);
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    cursor: grab;
+}
+
+.stitch-clip-image {
+    background: rgba(59, 130, 246, 0.5);
+    border: 1px solid #3b82f6;
+}
+
+.stitch-clip-text {
+    background: rgba(168, 85, 247, 0.5);
+    border: 1px solid #a855f7;
+}
+
+.stitch-clip-audio {
+    background: rgba(233, 68, 95, 0.3);
+    border: 1px solid var(--stitch-primary);
+}
+
+.stitch-clip-thumb {
+    height: 100%;
+    aspect-ratio: 16/9;
+    background-size: cover;
+    background-position: center;
+    border-radius: var(--stitch-radius-sm);
+}
+
+.stitch-clip-label {
+    font-size: 0.75rem;
+    color: white;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 0.5rem;
+}
+
+/* Director Controls Bar */
+.stitch-director-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: var(--stitch-bg-dark);
+}
+
+.stitch-transport-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.stitch-transport-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    color: var(--stitch-text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s, background 0.2s;
+}
+
+.stitch-transport-btn:hover {
+    color: white;
+}
+
+.stitch-transport-btn.play {
+    width: 3rem;
+    height: 3rem;
+    background: var(--stitch-border);
+    color: white;
+}
+
+.stitch-transport-btn.play:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.stitch-time-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.875rem;
+    color: var(--stitch-text-secondary);
+}
+
+/* ========================================
+   CONTENT EDITOR - ACCORDION & RICH TEXT
+   ======================================== */
+.stitch-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.stitch-accordion-item {
+    background: var(--stitch-surface);
+    border-radius: var(--stitch-radius-lg);
+    overflow: hidden;
+}
+
+.stitch-accordion-trigger {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: transparent;
+    border: none;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+}
+
+.stitch-accordion-trigger:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.stitch-accordion-content {
+    padding: 0 1rem 1rem;
+}
+
+.stitch-rich-text-editor {
+    background: var(--stitch-border);
+    border: 1px solid var(--stitch-border-subtle);
+    border-radius: var(--stitch-radius-lg);
+    overflow: hidden;
+}
+
+.stitch-rich-text-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--stitch-border-subtle);
+    color: var(--stitch-text-secondary);
+}
+
+.stitch-rich-text-toolbar span {
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: var(--stitch-radius-sm);
+    transition: background 0.2s;
+}
+
+.stitch-rich-text-toolbar span:hover {
+    background: var(--stitch-border-subtle);
+    color: white;
+}
+
+.stitch-rich-text-content {
+    min-height: 10rem;
+    padding: 1rem;
+    color: var(--stitch-text-primary);
+    outline: none;
+}
+
+/* Toggle Switch */
+.stitch-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.stitch-toggle input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.stitch-toggle-track {
+    width: 2.75rem;
+    height: 1.5rem;
+    background: var(--stitch-border);
+    border-radius: var(--stitch-radius-full);
+    position: relative;
+    transition: background 0.2s;
+}
+
+.stitch-toggle-track::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 1.25rem;
+    height: 1.25rem;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+.stitch-toggle input:checked+.stitch-toggle-track {
+    background: var(--stitch-primary);
+}
+
+.stitch-toggle input:checked+.stitch-toggle-track::after {
+    transform: translateX(1.25rem);
+}
+
+/* ========================================
+   KANBAN BOARD (Curriculum Builder)
+   ======================================== */
+.stitch-kanban {
+    display: grid;
+    grid-auto-columns: minmax(280px, 1fr);
+    grid-auto-flow: column;
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+}
+
+.stitch-kanban-column {
+    background: #16202a;
+    border-radius: var(--stitch-radius-lg);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 400px;
+}
+
+.stitch-kanban-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stitch-kanban-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+}
+
+.stitch-kanban-count {
+    background: #4b5563;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.125rem 0.625rem;
+    border-radius: var(--stitch-radius-full);
+}
+
+.stitch-kanban-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.stitch-kanban-card {
+    background: #1e2935;
+    border: 1px solid #334155;
+    border-radius: var(--stitch-radius-lg);
+    padding: 1rem;
+    cursor: grab;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.stitch-kanban-card:hover {
+    border-color: var(--stitch-primary);
+    box-shadow: var(--stitch-shadow-md);
+}
+
+.stitch-kanban-card-title {
+    font-weight: 600;
+    color: white;
+    margin: 0 0 0.75rem;
+}
+
+.stitch-kanban-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.stitch-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: var(--stitch-radius-full);
+}
+
+.stitch-tag-blue {
+    background: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+}
+
+.stitch-tag-green {
+    background: rgba(34, 197, 94, 0.2);
+    color: #86efac;
+}
+
+.stitch-tag-yellow {
+    background: rgba(234, 179, 8, 0.2);
+    color: #fde047;
+}
+
+.stitch-tag-orange {
+    background: rgba(249, 115, 22, 0.2);
+    color: #fdba74;
+}
+
+.stitch-tag-purple {
+    background: rgba(168, 85, 247, 0.2);
+    color: #d8b4fe;
+}
+
+/* Empty Column State */
+.stitch-kanban-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 3.5rem 1.5rem;
+    border: 2px dashed #334155;
+    border-radius: var(--stitch-radius-lg);
+    text-align: center;
+}
+
+.stitch-kanban-empty-title {
+    font-weight: 700;
+    color: white;
+}
+
+.stitch-kanban-empty-desc {
+    font-size: 0.875rem;
+    color: #94a3b8;
+}
+
+/* ========================================
+   RESPONSIVE UTILITIES
+   ======================================== */
+@media (max-width: 768px) {
+    .stitch-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--stitch-border-white-10);
+    }
+
+    .stitch-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stitch-workspace-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stitch-director-timeline {
+        height: 200px;
+    }
+
+    .stitch-track-label {
+        width: 3rem;
+        font-size: 0.75rem;
+    }
+
+    .stitch-kanban {
+        grid-auto-columns: minmax(260px, 1fr);
+    }
+}
+
+/* ========================================
+   LAWS LIBRARY - FILTER CHIPS & CARDS
+   ======================================== */
+.stitch-filter-chips {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.stitch-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.25rem;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: var(--stitch-radius-lg);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.7);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.stitch-filter-chip:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.stitch-filter-chip.active {
+    background: var(--stitch-primary);
+    color: white;
+}
+
+/* Law Card */
+.stitch-law-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--stitch-radius-xl);
+    transition: border-color 0.2s;
+}
+
+.stitch-law-card:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.stitch-law-card.expanded {
+    background: rgba(19, 127, 236, 0.1);
+    border-color: rgba(19, 127, 236, 0.5);
+}
+
+.stitch-law-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.stitch-law-code {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--stitch-text-secondary);
+}
+
+.stitch-law-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: white;
+    margin: 0.25rem 0 0;
+}
+
+.stitch-law-expand-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--stitch-radius-lg);
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.stitch-law-expand-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.stitch-law-content {
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+}
+
+.stitch-law-details {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1rem;
+    margin-top: 0.5rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.stitch-law-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--stitch-primary);
+    text-decoration: none;
+}
+
+.stitch-law-link:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   PROJECT ROADMAP - ACCORDIONS & LESSONS
+   ======================================== */
+.stitch-roadmap-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--stitch-radius-xl);
+}
+
+.stitch-roadmap-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stitch-roadmap-percent {
+    font-weight: 700;
+    color: white;
+}
+
+.stitch-roadmap-bar {
+    height: 0.625rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: var(--stitch-radius-full);
+    overflow: hidden;
+}
+
+.stitch-roadmap-bar-fill {
+    height: 100%;
+    background: var(--stitch-primary);
+    border-radius: var(--stitch-radius-full);
+}
+
+/* Hour Accordion */
+.stitch-hour-accordion {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 0;
+}
+
+.stitch-hour-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    cursor: pointer;
+    list-style: none;
+}
+
+.stitch-hour-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+}
+
+/* Lesson Item */
+.stitch-lesson-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem;
+    background: rgba(16, 25, 34, 0.5);
+    border-radius: var(--stitch-radius-lg);
+    border-left: 4px solid transparent;
+    transition: background 0.2s;
+}
+
+.stitch-lesson-item:hover {
+    background: #101922;
+}
+
+.stitch-lesson-item.audio {
+    border-left-color: #4A90E2;
+}
+
+.stitch-lesson-item.reading {
+    border-left-color: #9013FE;
+}
+
+.stitch-lesson-item.quiz {
+    border-left-color: #F5A623;
+}
+
+.stitch-lesson-icon {
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--stitch-radius-lg);
+}
+
+.stitch-lesson-title {
+    font-weight: 500;
+    color: white;
+}
+
+.stitch-lesson-meta {
+    font-size: 0.875rem;
+    color: var(--stitch-text-secondary);
+}
+
+.stitch-lesson-status {
+    flex-shrink: 0;
+}
+
+.stitch-lesson-status.complete {
+    color: #4ade80;
+}
+
+.stitch-lesson-status.current {
+    color: var(--stitch-primary);
+}
+
+/* Milestone */
+.stitch-milestone {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    background: rgba(19, 127, 236, 0.2);
+    border-left: 4px solid var(--stitch-primary);
+    border-radius: var(--stitch-radius-lg);
+}
+
+.stitch-milestone-icon {
+    font-size: 1.875rem;
+    color: var(--stitch-primary);
+}
+
+.stitch-milestone-title {
+    font-weight: 700;
+    color: white;
+    margin: 0;
+}
+
+.stitch-milestone-desc {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+}
+/* ========================================
+   W1 VIEW POLISH - STITCH OVERRIDES
+   ======================================== */
+
+/* View A: All Modules */
+.stitch-dark .all-modules-view .view-header {
+    background: linear-gradient(135deg, var(--stitch-surface) 0%, var(--stitch-surface-elevated) 100%);
+    padding: 1.5rem;
+    border-radius: var(--stitch-radius-xl);
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--stitch-border);
+}
+
+.stitch-dark .all-modules-view h2 {
+    color: var(--stitch-text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.stitch-dark .all-modules-view p {
+    color: var(--stitch-text-secondary);
+}
+
+.stitch-dark .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.stitch-dark .module-card {
+    background: var(--stitch-surface);
+    border: 1px solid var(--stitch-border);
+    border-radius: var(--stitch-radius-xl);
+    padding: 1.25rem;
+    transition: all 0.2s ease;
+}
+
+.stitch-dark .module-card:hover {
+    border-color: var(--stitch-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--stitch-shadow-lg);
+}
+
+/* View B: Hour Planner */
+.stitch-dark .hour-planner-view .view-header {
+    background: linear-gradient(135deg, var(--stitch-surface) 0%, var(--stitch-surface-elevated) 100%);
+    padding: 1.5rem;
+    border-radius: var(--stitch-radius-xl);
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--stitch-border);
+}
+
+.stitch-dark .hour-selector {
+    background: var(--stitch-surface);
+    padding: 1rem;
+    border-radius: var(--stitch-radius-lg);
+    margin-bottom: 1rem;
+}
+
+.stitch-dark .hour-selector select {
+    background: var(--stitch-surface-elevated);
+    color: var(--stitch-text-primary);
+    border: 1px solid var(--stitch-border);
+    border-radius: var(--stitch-radius-md);
+    padding: 0.5rem 1rem;
+    width: 100%;
+    max-width: 300px;
+}
+
+.stitch-dark .hour-selector select:focus {
+    border-color: var(--stitch-primary);
+    outline: none;
+}
+
+/* View C: Course Overview */
+.stitch-dark .course-overview-view .view-header {
+    background: linear-gradient(135deg, var(--stitch-surface) 0%, var(--stitch-surface-elevated) 100%);
+    padding: 1.5rem;
+    border-radius: var(--stitch-radius-xl);
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--stitch-border);
+}
+
+.stitch-dark .course-perfection-bar {
+    background: var(--stitch-surface);
+    border: 1px solid var(--stitch-border);
+    border-radius: var(--stitch-radius-xl);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.stitch-dark .perfection-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.stitch-dark .perfection-bar {
+    background: var(--stitch-border);
+    border-radius: var(--stitch-radius-full);
+    height: 12px;
+    overflow: hidden;
+}
+
+.stitch-dark .perfection-fill {
+    background: linear-gradient(90deg, var(--stitch-primary), var(--stitch-success));
+    height: 100%;
+    transition: width 0.5s ease;
+}
+
+.stitch-dark .perfection-status {
+    margin-top: 0.75rem;
+    font-weight: 600;
+}
+
+.stitch-dark .course-suggestions {
+    background: var(--stitch-surface);
+    border: 1px solid var(--stitch-border);
+    border-radius: var(--stitch-radius-xl);
+    padding: 1.5rem;
+}
+
+.stitch-dark .course-suggestions h3 {
+    color: var(--stitch-primary);
+    margin-bottom: 1rem;
+}
+
+/* ========================================
+   W2 VIEW POLISH - SCRIPT EDITOR
+   ======================================== */
+
+.stitch-dark .script-editor-view .view-header {
+    background: linear-gradient(135deg, #1a2a3d 0%, #0d1a2d 100%);
+    padding: 1.5rem;
+    border-radius: var(--stitch-radius-xl);
+    margin-bottom: 1.5rem;
+    border: 1px solid #2b8cee30;
+}
+
+.stitch-dark .script-editor-view h2 {
+    color: #2b8cee;
+}
+
+.stitch-dark .script-editor-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1rem;
+}
+
+.stitch-dark .script-lesson-panel {
+    background: var(--stitch-surface);
+    border: 1px solid var(--stitch-border);
+    border-radius: var(--stitch-radius-xl);
+    padding: 1rem;
+}
+
+.stitch-dark .script-lesson-panel h3 {
+    color: #2b8cee;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+}
+
+.stitch-dark .script-editor-panel {
+    background: var(--stitch-surface);
+    border: 1px solid var(--stitch-border);
+    border-radius: var(--stitch-radius-xl);
+    padding: 1.5rem;
+}
+
+.stitch-dark .script-editor-panel textarea {
+    background: var(--stitch-bg-dark);
+    color: var(--stitch-text-primary);
+    border: 1px solid var(--stitch-border);
+    border-radius: var(--stitch-radius-lg);
+    padding: 1rem;
+    width: 100%;
+    min-height: 300px;
+    font-family: 'JetBrains Mono', monospace;
+    resize: vertical;
+}
+
+.stitch-dark .script-editor-panel textarea:focus {
+    border-color: #2b8cee;
+    outline: none;
+}
+
+/* ========================================
+   W2 VIEW POLISH - DIRECTOR MODE
+   ======================================== */
+
+.stitch-dark .director-view .view-header {
+    background: linear-gradient(135deg, #1a1a2d 0%, #0d0d1a 100%);
+    padding: 1.5rem;
+    border-radius: var(--stitch-radius-xl);
+    margin-bottom: 1.5rem;
+    border: 1px solid #8b5cf630;
+}
+
+.stitch-dark .director-view h2 {
+    color: #8b5cf6;
+}
+
+.stitch-dark .timeline-container {
+    background: var(--stitch-surface);
+    border: 1px solid var(--stitch-border);
+    border-radius: var(--stitch-radius-xl);
+    padding: 1rem;
+}
+
+.stitch-dark .timeline-track {
+    background: var(--stitch-bg-dark);
+    border: 1px solid var(--stitch-border);
+    border-radius: var(--stitch-radius-lg);
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.stitch-dark .timeline-clip {
+    background: linear-gradient(135deg, var(--stitch-primary-20) 0%, var(--stitch-primary-50) 100%);
+    border: 1px solid var(--stitch-primary);
+    border-radius: var(--stitch-radius-md);
+    padding: 0.5rem 1rem;
+}
+

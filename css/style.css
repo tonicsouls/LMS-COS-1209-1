@@ -1,0 +1,1428 @@
+/* ========================================
+   LMS Architect Validator - Styles
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Toast Animation Keyframes */
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* ========================================
+   App Container - Flexbox Layout
+   ======================================== */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ========================================
+   Sidebar
+   ======================================== */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-header h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.nav-menu {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 0;
+}
+
+/* Hour Items */
+.hour-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.hour-header {
+    padding: 15px 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+}
+
+.hour-header:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.hour-header.active {
+    background: rgba(74, 144, 217, 0.3);
+}
+
+.hour-title {
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.hour-arrow {
+    transition: transform 0.2s;
+    font-size: 0.8rem;
+}
+
+.hour-arrow.expanded {
+    transform: rotate(90deg);
+}
+
+/* Lesson List */
+.lesson-list {
+    max-height: 0;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.2);
+    transition: max-height 0.3s ease-out;
+}
+
+.lesson-list.expanded {
+    max-height: 1000px;
+}
+
+.lesson-item {
+    padding: 12px 20px 12px 35px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.lesson-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.lesson-item.active {
+    background: rgba(74, 144, 217, 0.4);
+    border-left-color: #4a90d9;
+    color: #fff;
+}
+
+/* ========================================
+   Nav Hour/Lesson Classes (JS Generated)
+   ======================================== */
+.nav-hour {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav-hour-header {
+    padding: 15px 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+    gap: 10px;
+}
+
+.nav-hour-header:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-hour-header .hour-icon {
+    font-size: 1.2rem;
+}
+
+.nav-hour-header .hour-title {
+    flex: 1;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.nav-hour-header .hour-toggle {
+    font-size: 0.8rem;
+    transition: transform 0.2s;
+}
+
+.nav-lessons {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 5px 0;
+}
+
+.nav-lesson {
+    padding: 12px 20px 12px 35px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-lesson:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.nav-lesson.active {
+    background: rgba(74, 144, 217, 0.4);
+    border-left-color: #4a90d9;
+    color: #fff;
+}
+
+.nav-lesson .lesson-status {
+    font-size: 0.6rem;
+}
+
+.nav-lesson .lesson-status.ready {
+    color: #0bda92;
+}
+
+.nav-lesson .lesson-status.pending {
+    color: #f39c12;
+}
+
+.nav-lesson .lesson-title {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ========================================
+   Main Content Area
+   ======================================== */
+.content-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Top Bar */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.breadcrumb {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.breadcrumb span {
+    color: #4a90d9;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-btn {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background: #4a90d9;
+    color: #fff;
+    border-color: #4a90d9;
+}
+
+.nav-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Content Display */
+.content-display {
+    flex: 1;
+    overflow-y: auto;
+    padding: 25px;
+}
+
+/* ========================================
+   Welcome Screen
+   ======================================== */
+.welcome-screen {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.welcome-screen h1 {
+    font-size: 2.5rem;
+    color: #1a1a2e;
+    margin-bottom: 10px;
+}
+
+.welcome-subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.welcome-instructions {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.welcome-instructions h3 {
+    color: #1a1a2e;
+    margin-bottom: 15px;
+}
+
+.welcome-instructions ol {
+    margin-left: 20px;
+}
+
+.welcome-instructions li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.content-overview h3 {
+    margin-bottom: 20px;
+    color: #1a1a2e;
+}
+
+.overview-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.overview-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.overview-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.overview-card h4 {
+    color: #4a90d9;
+    margin-bottom: 5px;
+}
+
+.overview-card p {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* ========================================
+   Lesson Content
+   ======================================== */
+.lesson-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.lesson-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #fff;
+    padding: 30px;
+    border-radius: 12px 12px 0 0;
+    margin-bottom: 0;
+}
+
+.lesson-header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.lesson-header .lesson-meta {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Rubric Tiers */
+.rubric-container {
+    background: #fff;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.rubric-tier {
+    padding: 25px 30px;
+    border-bottom: 1px solid #eee;
+}
+
+.rubric-tier:last-child {
+    border-bottom: none;
+}
+
+.tier-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tier-icon {
+    font-size: 1.5rem;
+}
+
+.tier-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+.tier-content {
+    padding-left: 40px;
+    line-height: 1.7;
+    color: #444;
+}
+
+.tier-content ul,
+.tier-content ol {
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.tier-content li {
+    margin-bottom: 8px;
+}
+
+/* Tier-specific colors */
+.tier-hook {
+    border-left: 4px solid #ff9800;
+}
+
+.tier-code {
+    border-left: 4px solid #2196f3;
+}
+
+.tier-translation {
+    border-left: 4px solid #9c27b0;
+}
+
+.tier-breakdown {
+    border-left: 4px solid #607d8b;
+}
+
+.tier-concept {
+    border-left: 4px solid #ffc107;
+}
+
+.tier-application {
+    border-left: 4px solid #4caf50;
+}
+
+.tier-summary {
+    border-left: 4px solid #00bcd4;
+}
+
+.tier-notecard {
+    border-left: 4px solid #e91e63;
+}
+
+/* Feedback Area */
+.feedback-area {
+    background: #fff8e1;
+    padding: 25px 30px;
+    border-radius: 0 0 12px 12px;
+    margin-top: -1px;
+}
+
+.feedback-area h4 {
+    color: #f57c00;
+    margin-bottom: 10px;
+}
+
+.feedback-area textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: 1px solid #ffe0b2;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+}
+
+.feedback-area textarea:focus {
+    outline: none;
+    border-color: #ff9800;
+}
+
+/* ========================================
+   Responsive
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.welcome-instructions h3 {
+    color: #1a1a2e;
+    margin-bottom: 15px;
+}
+
+.welcome-instructions ol {
+    margin-left: 20px;
+}
+
+.welcome-instructions li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.content-overview h3 {
+    margin-bottom: 20px;
+    color: #1a1a2e;
+}
+
+.overview-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.overview-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.overview-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.overview-card h4 {
+    color: #4a90d9;
+    margin-bottom: 5px;
+}
+
+.overview-card p {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* ========================================
+   Lesson Content
+   ======================================== */
+.lesson-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.lesson-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #fff;
+    padding: 30px;
+    border-radius: 12px 12px 0 0;
+    margin-bottom: 0;
+}
+
+.lesson-header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.lesson-header .lesson-meta {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Rubric Tiers */
+.rubric-container {
+    background: #fff;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.rubric-tier {
+    padding: 25px 30px;
+    border-bottom: 1px solid #eee;
+}
+
+.rubric-tier:last-child {
+    border-bottom: none;
+}
+
+.tier-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tier-icon {
+    font-size: 1.5rem;
+}
+
+.tier-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+.tier-content {
+    padding-left: 40px;
+    line-height: 1.7;
+    color: #444;
+}
+
+.tier-content ul,
+.tier-content ol {
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.tier-content li {
+    margin-bottom: 8px;
+}
+
+/* Tier-specific colors */
+.tier-hook {
+    border-left: 4px solid #ff9800;
+}
+
+.tier-code {
+    border-left: 4px solid #2196f3;
+}
+
+.tier-translation {
+    border-left: 4px solid #9c27b0;
+}
+
+.tier-breakdown {
+    border-left: 4px solid #607d8b;
+}
+
+.tier-concept {
+    border-left: 4px solid #ffc107;
+}
+
+.tier-application {
+    border-left: 4px solid #4caf50;
+}
+
+.tier-summary {
+    border-left: 44px solid #00bcd4;
+}
+
+.tier-notecard {
+    border-left: 4px solid #e91e63;
+}
+
+/* Feedback Area */
+.feedback-area {
+    background: #fff8e1;
+    padding: 25px 30px;
+    border-radius: 0 0 12px 12px;
+    margin-top: -1px;
+}
+
+.feedback-area h4 {
+    color: #f57c00;
+    margin-bottom: 10px;
+}
+
+.feedback-area textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: 1px solid #ffe0b2;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+}
+
+.feedback-area textarea:focus {
+    outline: none;
+    border-color: #ff9800;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 60px;
+    }
+
+    .sidebar-header h2,
+    .hour-title,
+    .lesson-item {
+        display: none;
+    }
+
+    .hour-arrow {
+        display: none;
+    }
+}
+
+/* ========================================
+   Dashboard Styles
+   ======================================== */
+.dashboard {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.dashboard h1 {
+    font-size: 2rem;
+    color: #1a1a2e;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.dashboard-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* Main Status Card */
+.status-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.status-card.main-status {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #fff;
+}
+
+.status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.status-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.status-percent {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.progress-bar {
+    height: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4caf50, #8bc34a);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    width: 0%;
+}
+
+/* Status Grid */
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.status-card:not(.main-status) {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.status-icon {
+    font-size: 2.5rem;
+}
+
+.status-info h4 {
+    margin: 0 0 5px 0;
+    color: #1a1a2e;
+}
+
+.status-info p {
+    margin: 0 0 8px 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.mini-progress {
+    width: 100px;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.mini-fill {
+    height: 100%;
+    background: #4caf50;
+    border-radius: 4px;
+    transition: width 0.3s;
+    width: 0%;
+}
+
+.mini-fill.warning {
+    background: #ff9800;
+}
+
+.mini-fill.danger {
+    background: #f44336;
+}
+
+/* Alert Card */
+.alert-card {
+    background: #fff3e0;
+    border: 1px solid #ffe0b2;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.alert-card h3 {
+    color: #e65100;
+    margin: 0 0 15px 0;
+}
+
+.alert-card ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.alert-card li {
+    color: #bf360c;
+    margin-bottom: 8px;
+}
+
+/* View Selector */
+.view-selector {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.view-selector h3 {
+    margin: 0 0 20px 0;
+    color: #1a1a2e;
+}
+
+.view-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.view-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 15px 25px;
+    border: 2px solid #e0e0e0;
+    background: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-width: 130px;
+}
+
+.view-btn:hover {
+    border-color: #4a90d9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.view-btn.active {
+    border-color: #4a90d9;
+    background: #e3f2fd;
+}
+
+.view-icon {
+    font-size: 1.8rem;
+}
+
+.view-label {
+    font-size: 0.85rem;
+    color: #333;
+    font-weight: 500;
+}
+
+/* Hours Overview */
+.hours-overview {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.hours-overview h3 {
+    margin: 0 0 20px 0;
+    color: #1a1a2e;
+    text-align: center;
+}
+
+.hours-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+.hour-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 4px solid #4a90d9;
+}
+
+.hour-card:hover {
+    background: #e3f2fd;
+    transform: translateX(5px);
+}
+
+.hour-card h4 {
+    margin: 0 0 8px 0;
+    color: #1a1a2e;
+}
+
+.hour-card p {
+    margin: 0 0 10px 0;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.hour-card .lesson-count {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+}
+
+.hour-card .lesson-count .ready {
+    color: #4caf50;
+}
+
+.hour-card .lesson-count .missing {
+    color: #f44336;
+}
+
+/* Dev Dashboard Grid */
+.dev-dashboard {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.module-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.module-card h5 {
+    margin: 0 0 10px 0;
+    font-size: 0.95rem;
+}
+
+.module-statuses {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.status-badge {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.status-badge.ready {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status-badge.missing {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.status-badge.partial {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+/* Laws & Regulations Library */
+.laws-library {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.laws-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.laws-header h2 {
+    color: #1a1a2e;
+    margin-bottom: 10px;
+}
+
+.laws-header p {
+    color: #666;
+    margin: 5px 0;
+}
+
+.laws-source {
+    font-size: 0.85rem;
+    color: #4a90d9;
+    font-weight: 500;
+}
+
+.laws-filter {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 20px;
+    border: 2px solid #e0e0e0;
+    background: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    border-color: #4a90d9;
+    background: #f5f9ff;
+}
+
+.filter-btn.active {
+    border-color: #4a90d9;
+    background: #4a90d9;
+    color: #fff;
+}
+
+.laws-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.law-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #1a1a2e;
+}
+
+.law-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.law-code {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.law-header h3 {
+    margin: 0;
+    color: #1a1a2e;
+    font-size: 1.1rem;
+}
+
+.law-summary {
+    color: #666;
+    font-size: 0.9rem;
+    margin: 0 0 15px 0;
+    padding-left: 10px;
+    border-left: 3px solid #e0e0e0;
+}
+
+.law-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.law-section {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.subsection-label {
+    display: inline-block;
+    background: #e3f2fd;
+    color: #1565c0;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.law-section p {
+    margin: 0;
+    line-height: 1.6;
+    color: #333;
+}
+
+.law-section strong {
+    color: #1a1a2e;
+}
+
+.law-items {
+    margin: 10px 0 0 20px;
+    padding: 0;
+}
+
+.law-items li {
+    margin-bottom: 6px;
+    line-height: 1.5;
+    color: #444;
+}
+
+.law-items li::marker {
+    color: #4a90d9;
+}
+
+/* Regulations (Chapter 1603) - extends laws styles */
+.regs-library {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.regs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.reg-card {
+    border-left-color: #6b5b95;
+}
+
+.reg-code {
+    background: linear-gradient(135deg, #6b5b95, #816797) !important;
+}
+
+/* Content Editor Styles */
+.content-editor {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.editor-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.editor-header h2 {
+    color: #1a1a2e;
+    margin-bottom: 10px;
+}
+
+.editor-selector {
+    margin-bottom: 25px;
+}
+
+.editor-selector select {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.editor-selector select:focus {
+    border-color: #4a90d9;
+    outline: none;
+}
+
+.editor-placeholder {
+    text-align: center;
+    color: #888;
+    padding: 50px;
+    background: #f5f5f5;
+    border-radius: 10px;
+}
+
+.editor-module {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.editor-module h3 {
+    margin: 0 0 5px 0;
+    color: #1a1a2e;
+}
+
+.editor-hour {
+    color: #4a90d9;
+    margin: 0 0 25px 0;
+}
+
+.editor-section {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.editor-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.editor-section h4 {
+    margin: 0 0 15px 0;
+    color: #333;
+}
+
+.status-toggles {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.status-toggles label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.status-toggles select {
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+.editor-section textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+    transition: border-color 0.2s;
+}
+
+.editor-section textarea:focus {
+    border-color: #4a90d9;
+    outline: none;
+}
+
+.editor-section select {
+    padding: 10px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: #fff;
+    cursor: pointer;
+}
+
+/* Curriculum Builder / Kanban Styles */
+.curriculum-builder {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.curriculum-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.curriculum-header h2 {
+    color: #1a1a2e;
+    margin-bottom: 10px;
+}
+
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    min-height: 500px;
+}
+
+@media (max-width: 1024px) {
+    .kanban-board {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .kanban-board {
+        grid-template-columns: 1fr;
+    }
+}
+
+.kanban-column {
+    background: #f5f5f5;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.kanban-column h3 {
+    margin: 0 0 15px 0;
+    font-size: 0.9rem;
+    color: #666;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.kanban-column[data-status="include"] h3 {
+    color: #2e7d32;
+    border-bottom-color: #4caf50;
+}
+
+.kanban-column[data-status="maybe"] h3 {
+    color: #ef6c00;
+    border-bottom-color: #ff9800;
+}
+
+.kanban-column[data-status="exclude"] h3 {
+    color: #c62828;
+    border-bottom-color: #f44336;
+}
+
+.kanban-items {
+    flex: 1;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.kanban-items.drag-over {
+    background: rgba(74, 144, 217, 0.1);
+    border-radius: 8px;
+}
+
+.kanban-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    cursor: grab;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kanban-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.kanban-card.dragging {
+    opacity: 0.5;
+    cursor: grabbing;
+}
+
+.kanban-card-title {
+    font-weight: 500;
+    color: #1a1a2e;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.kanban-card-meta {
+    font-size: 0.75rem;
+    color: #888;
+    margin-bottom: 8px;
+}
+
+.kanban-card-status {
+    display: flex;
+    gap: 5px;
+}

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Video-Free Player</title>
+    <link rel="stylesheet" href="css/stitch.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --player-primary: #e9445f;
+            --player-bg: #181112;
+            --player-surface: #211114;
+            --player-border: #38292b;
+            --player-text: #ffffff;
+            --player-muted: #b89da2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--player-bg);
+            color: var(--player-text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Navigation */
+        .player-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            border-bottom: 1px solid var(--player-border);
+            background: var(--player-surface);
+        }
+
+        .player-header .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: none;
+            color: var(--player-text);
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 14px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .player-header .back-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .player-header .lesson-info {
+            text-align: center;
+            flex: 1;
+        }
+
+        .player-header .lesson-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .player-header .lesson-meta {
+            font-size: 14px;
+            color: var(--player-muted);
+        }
+
+        .player-header .profile-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--player-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .player-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Video Stage */
+        .video-stage {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: black;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .visual-layer {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .placeholder-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            color: var(--player-muted);
+        }
+
+        .placeholder-visual .material-symbols-outlined {
+            font-size: 80px;
+            opacity: 0.3;
+        }
+
+        /* Text Overlay */
+        .overlay-layer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px 32px;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+        }
+
+        .overlay-layer h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .overlay-layer p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+        }
+
+        /* Fade animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Audio Player Controls */
+        .audio-player {
+            background: var(--player-surface);
+            border-radius: 12px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid var(--player-border);
+        }
+
+        .audio-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .audio-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .audio-info p {
+            font-size: 14px;
+            color: var(--player-muted);
+        }
+
+        .play-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--player-primary);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+            flex-shrink: 0;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(233, 68, 95, 0.4);
+        }
+
+        .play-btn .material-symbols-outlined {
+            font-size: 32px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .progress-time {
+            font-size: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--player-muted);
+            min-width: 45px;
+        }
+
+        .progress-bar-wrapper {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--player-primary);
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.1s;
+            position: relative;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translate(50%, -50%);
+            width: 14px;
+            height: 14px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .progress-bar-wrapper:hover .progress-bar::after {
+            opacity: 1;
+        }
+
+        /* Navigation Controls */
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            padding: 16px 0;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--player-border);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: var(--player-primary);
+        }
+
+        .nav-btn.primary {
+            background: var(--player-primary);
+        }
+
+        .nav-btn.primary:hover {
+            background: #d13b54;
+        }
+
+        .lesson-counter {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        /* Transcript Panel */
+        .transcript-panel {
+            background: var(--player-surface);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--player-border);
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .transcript-panel h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--player-muted);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .transcript-box {
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .transcript-highlight {
+            background: rgba(233, 68, 95, 0.2);
+            border-radius: 4px;
+            padding: 2px 4px;
+        }
+
+        /* Integrity Badge */
+        .player-integrity-badge {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--player-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .player-integrity-badge.good {
+            color: #0bda92;
+        }
+
+        .player-integrity-badge.warning {
+            color: #fa7c38;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .player-main {
+                padding: 16px;
+            }
+
+            .overlay-layer h2 {
+                font-size: 20px;
+            }
+
+            .overlay-layer p {
+                font-size: 14px;
+            }
+
+            .nav-controls {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="player-header">
+        <button class="back-btn" onclick="window.location.href='index.html'">
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span>Back</span>
+        </button>
+        <div class="lesson-info">
+            <h1 class="lesson-title" id="lesson-title">Lesson Title</h1>
+            <p class="lesson-meta" id="lesson-meta">Hour 1 • Lesson 1 of 12</p>
+        </div>
+        <button class="profile-btn">
+            <span class="material-symbols-outlined" style="color: white">person</span>
+        </button>
+    </header>
+
+    <!-- Main Player -->
+    <main class="player-main">
+        <!-- Video Stage -->
+        <div class="video-stage">
+            <div id="visual-layer" class="visual-layer">
+                <div class="placeholder-visual">
+                    <span class="material-symbols-outlined">image</span>
+                    <span id="visual-prompt-display">Loading visual...</span>
+                </div>
+            </div>
+
+            <div id="overlay-layer" class="overlay-layer">
+                <h2 id="overlay-title" class="fade-in">Welcome</h2>
+                <p id="overlay-text" class="fade-in">Press play to begin your lesson.</p>
+            </div>
+
+            <div id="integrity-badge-display" class="player-integrity-badge">
+                <span class="material-symbols-outlined">verified</span>
+                Loading...
+            </div>
+        </div>
+
+        <!-- Audio Player -->
+        <div class="audio-player">
+            <div class="audio-info">
+                <h3 id="audio-title">Audio Track</h3>
+                <p id="audio-instructor">Instructor Name</p>
+            </div>
+            <div class="progress-container">
+                <span class="progress-time" id="current-time">00:00</span>
+                <div class="progress-bar-wrapper">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <span class="progress-time" id="total-time">00:00</span>
+            </div>
+            <button class="play-btn" id="btn-play">
+                <span class="material-symbols-outlined" id="play-icon">play_arrow</span>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-controls">
+            <button class="nav-btn" id="btn-prev">
+                <span class="material-symbols-outlined">skip_previous</span>
+                Previous
+            </button>
+            <span class="lesson-counter" id="lesson-counter">Lesson 1 of 12</span>
+            <button class="nav-btn primary" id="btn-next">
+                Next
+                <span class="material-symbols-outlined">skip_next</span>
+            </button>
+        </div>
+
+        <!-- Transcript -->
+        <div class="transcript-panel">
+            <h3>Live Transcript</h3>
+            <div id="transcript-box" class="transcript-box">
+                Transcript will appear here as the lesson plays...
+            </div>
+        </div>
+    </main>
+
+    <script src="js/player.js"></script>
+</body>
+
+</html>

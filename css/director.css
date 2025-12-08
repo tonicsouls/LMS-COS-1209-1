@@ -1,0 +1,138 @@
+/* Director Mode Styles - Clean Rewrite */
+
+.director-view {
+    padding: 20px;
+    background: #f8f9fa;
+    height: 100%;
+}
+
+.director-header h2 {
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.director-workspace {
+    margin-top: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    min-height: 400px;
+    padding: 20px;
+}
+
+.timeline-container {
+    width: 100%;
+    height: 300px;
+    background: #e9ecef;
+    border: 2px dashed #adb5bd;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    /* Allow absolute positioning of track */
+}
+
+/* Header & Controls */
+.director-info {
+    text-align: center;
+    margin-bottom: 20px;
+    width: 100%;
+    position: absolute;
+    top: 20px;
+}
+
+.director-controls {
+    margin-top: 10px;
+}
+
+/* Timeline Track */
+.timeline-track {
+    position: absolute;
+    top: 50%;
+    /* Center vertically */
+    left: 20px;
+    right: 20px;
+    height: 80px;
+    /* Taller for transcript */
+    background: #dee2e6;
+    border-radius: 4px;
+    transform: translateY(-50%);
+    width: calc(100% - 40px) !important;
+    /* Override JS width=100% slightly */
+}
+
+.timeline-track.drag-hover {
+    background: #e2e6ea;
+    border-color: #3498db;
+    box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+}
+
+/* Ticks */
+.timeline-tick {
+    position: absolute;
+    bottom: -25px;
+    font-size: 10px;
+    color: #495057;
+    transform: translateX(-50%);
+    border-left: 1px solid #ced4da;
+    height: 10px;
+    padding-top: 5px;
+}
+
+/* Transcript Track */
+.timeline-transcript-track {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    margin-top: -15px;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.transcript-chunk {
+    position: absolute;
+    font-size: 10px;
+    color: #6c757d;
+    white-space: nowrap;
+    overflow: hidden;
+    max-width: 100px;
+}
+
+/* Assets on Timeline */
+.timeline-asset {
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    width: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.asset-icon {
+    background: #f1c40f;
+    border: 1px solid #d4ac0d;
+    border-radius: 4px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.asset-time {
+    background: #2c3e50;
+    color: white;
+    font-size: 9px;
+    padding: 2px 4px;
+    border-radius: 4px;
+    margin-top: 2px;
+}

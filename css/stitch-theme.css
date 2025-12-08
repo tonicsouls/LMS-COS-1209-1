@@ -1,0 +1,149 @@
+/* ========================================
+   STITCH THEME TOKENS
+   Core design system variables (Colors, Spacing, Shadows)
+   ======================================== */
+
+/* ========================================
+   THEME 1: STITCH DARK (Default)
+   Primary: #e9445f | Background: #181112
+   ======================================== */
+:root,
+[data-theme="stitch-dark"] {
+    /* Primary Colors */
+    --theme-primary: #e9445f;
+    --theme-primary-hover: #d13b54;
+    --theme-primary-20: rgba(233, 68, 95, 0.2);
+    --theme-primary-50: rgba(233, 68, 95, 0.5);
+
+    /* Background Surfaces */
+    --theme-bg: #181112;
+    --theme-surface: #211114;
+    --theme-surface-elevated: #2a1a1d;
+
+    /* Borders */
+    --theme-border: #38292b;
+    --theme-border-subtle: #533c40;
+    --theme-border-muted: rgba(255, 255, 255, 0.1);
+
+    /* Text Colors */
+    --theme-text: #ffffff;
+    --theme-text-secondary: #b89da2;
+    --theme-text-muted: rgba(255, 255, 255, 0.7);
+    --theme-text-disabled: rgba(255, 255, 255, 0.4);
+
+    /* Status Colors */
+    --theme-success: #0bda92;
+    --theme-warning: #fa7c38;
+    --theme-error: #ff4444;
+
+    /* Accents */
+    --theme-accent-blue: #2b8cee;
+    --theme-accent-purple: #8b5cf6;
+}
+
+/* ========================================
+   THEME 2: PAPYRUS (Cream/Gold/Warm)
+   ======================================== */
+[data-theme="papyrus"] {
+    /* Primary Colors */
+    --theme-primary: #c4a35a;
+    --theme-primary-hover: #b8963d;
+    --theme-primary-20: rgba(196, 163, 90, 0.2);
+    --theme-primary-50: rgba(196, 163, 90, 0.5);
+
+    /* Background Surfaces - Papyrus Tint */
+    --theme-bg: #f5f0e1;
+    --theme-surface: #ebe6d7;
+    --theme-surface-elevated: #e0dbcc;
+
+    /* Borders */
+    --theme-border: #d4cfc0;
+    --theme-border-subtle: #c9c4b5;
+    --theme-border-muted: rgba(0, 0, 0, 0.1);
+
+    /* Text Colors */
+    --theme-text: #2d2a26;
+    --theme-text-secondary: #5d5a56;
+    --theme-text-muted: rgba(45, 42, 38, 0.7);
+    --theme-text-disabled: rgba(45, 42, 38, 0.4);
+
+    /* Status Colors */
+    --theme-success: #4d7c0f;
+    --theme-warning: #b45309;
+    --theme-error: #b91c1c;
+
+    /* Accents */
+    --theme-accent-blue: #1e40af;
+    --theme-accent-purple: #7c3aed;
+}
+
+/* ========================================
+   THEME 3: FUSCHIA (Pink/Purple/Black)
+   ======================================== */
+[data-theme="fuschia"] {
+    /* Primary Colors */
+    --theme-primary: #d946ef;
+    --theme-primary-hover: #c026d3;
+    --theme-primary-20: rgba(217, 70, 239, 0.2);
+    --theme-primary-50: rgba(217, 70, 239, 0.5);
+
+    /* Background Surfaces */
+    --theme-bg: #0a0a0a;
+    --theme-surface: #18181b;
+    --theme-surface-elevated: #27272a;
+
+    /* Borders */
+    --theme-border: #3f3f46;
+    --theme-border-subtle: #52525b;
+    --theme-border-muted: rgba(255, 255, 255, 0.1);
+
+    /* Text Colors */
+    --theme-text: #fafafa;
+    --theme-text-secondary: #a1a1aa;
+    --theme-text-muted: rgba(250, 250, 250, 0.7);
+    --theme-text-disabled: rgba(250, 250, 250, 0.4);
+
+    /* Status Colors */
+    --theme-success: #22c55e;
+    --theme-warning: #f59e0b;
+    --theme-error: #ef4444;
+
+    /* Accents */
+    --theme-accent-blue: #3b82f6;
+    --theme-accent-purple: #a855f7;
+}
+
+/* ========================================
+   LEGACY VARIABLE MAPPING (Backwards Compat)
+   ======================================== */
+:root {
+    --stitch-primary: var(--theme-primary);
+    --stitch-primary-hover: var(--theme-primary-hover);
+    --stitch-primary-20: var(--theme-primary-20);
+    --stitch-primary-50: var(--theme-primary-50);
+    --stitch-bg-dark: var(--theme-bg);
+    --stitch-surface: var(--theme-surface);
+    --stitch-surface-elevated: var(--theme-surface-elevated);
+    --stitch-border: var(--theme-border);
+    --stitch-border-subtle: var(--theme-border-subtle);
+    --stitch-border-white-10: var(--theme-border-muted);
+    --stitch-text-primary: var(--theme-text);
+    --stitch-text-secondary: var(--theme-text-secondary);
+    --stitch-text-muted: var(--theme-text-muted);
+    --stitch-text-disabled: var(--theme-text-disabled);
+    --stitch-success: var(--theme-success);
+    --stitch-warning: var(--theme-warning);
+    --stitch-error: var(--theme-error);
+
+    /* Spacing */
+    --stitch-radius-sm: 0.25rem;
+    --stitch-radius-md: 0.5rem;
+    --stitch-radius-lg: 0.75rem;
+    --stitch-radius-xl: 1rem;
+    --stitch-radius-full: 9999px;
+
+    /* Shadows */
+    --stitch-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --stitch-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --stitch-shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+}

@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Production Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style-v5.css">
+    <link rel="stylesheet" href="css/director.css">
+    <link rel="stylesheet" href="css/roadmap.css">
+    <link rel="stylesheet" href="css/views.css">
+    <link rel="stylesheet" href="css/stitch-theme.css">
+    <link rel="stylesheet" href="css/stitch.css">
+    <link rel="stylesheet" href="css/patch.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="stitch-body">
+    <div class="app-container stitch-dark">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>📚 Navigation</h2>
+            </div>
+            <nav class="nav-menu" id="nav-menu">
+                <!-- Hours will be populated by JavaScript -->
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <!-- Top Navigation Bar -->
+            <header class="top-bar">
+                <div class="breadcrumb" id="breadcrumb">
+                    <span>Home</span>
+                </div>
+                <div class="nav-buttons">
+                    <button id="btn-back" class="nav-btn" disabled>← Back</button>
+                    <button id="btn-home" class="nav-btn">🏠 Home</button>
+                    <button id="btn-next" class="nav-btn" disabled>Next →</button>
+                </div>
+            </header>
+
+            <!-- Content Display -->
+            <div class="content-display" id="content-display">
+                <!-- Dashboard (shown by default) -->
+                <div class="dashboard" id="dashboard">
+                    <h1>🎓 LMS Production Dashboard</h1>
+                    <p class="dashboard-subtitle">Texas Cosmetology CE Course • Architect & Dev Team View</p>
+
+                    <!-- Go-Live Status Bar -->
+                    <div class="status-card main-status">
+                        <div class="status-header">
+                            <h3>🚀 GO-LIVE READINESS</h3>
+                            <span class="status-percent" id="overall-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="overall-progress"></div>
+                        </div>
+                    </div>
+
+                    <!-- Status Cards Grid -->
+                    <div class="status-grid">
+                        <div class="status-card">
+                            <div class="status-icon">📚</div>
+                            <div class="status-info">
+                                <h4>Content</h4>
+                                <p id="content-status">0/0 ready</p>
+                                <div class="mini-progress">
+                                    <div class="mini-fill" id="content-progress"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="status-card">
+                            <div class="status-icon">🎙️</div>
+                            <div class="status-info">
+                                <h4>Audio Scripts</h4>
+                                <p id="audio-status">0/0 ready</p>
+                                <div class="mini-progress">
+                                    <div class="mini-fill" id="audio-progress"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="status-card">
+                            <div class="status-icon">🎬</div>
+                            <div class="status-info">
+                                <h4>Video Prompts</h4>
+                                <p id="video-status">0/0 ready</p>
+                                <div class="mini-progress">
+                                    <div class="mini-fill" id="video-progress"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="status-card">
+                            <div class="status-icon">❓</div>
+                            <div class="status-info">
+                                <h4>Quiz Questions</h4>
+                                <p id="quiz-status">0/0 ready</p>
+                                <div class="mini-progress">
+                                    <div class="mini-fill" id="quiz-progress"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Missing Items Alert (Hidden if empty) -->
+                    <div class="alert-card" id="missing-alert" style="display: none;">
+                        <h3>⚠️ MISSING TO GO LIVE</h3>
+                        <ul id="missing-list">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+
+                    <!-- W1: ARCHITECT WORKSPACE -->
+                    <div class="view-selector w1-views">
+                        <h3>🏗️ W1: ARCHITECT WORKSPACE</h3>
+                        <div class="view-buttons">
+                            <button class="view-btn w1-btn" data-view="all-modules"
+                                onclick="app.setView('all-modules')">
+                                <span class="view-icon">📊</span>
+                                <span class="view-label">View A: All Modules</span>
+                            </button>
+                            <button class="view-btn w1-btn" data-view="hour-planner"
+                                onclick="app.setView('hour-planner')">
+                                <span class="view-icon">⏱️</span>
+                                <span class="view-label">View B: Hour Planner</span>
+                            </button>
+                            <button class="view-btn w1-btn" data-view="course-overview"
+                                onclick="app.setView('course-overview')">
+                                <span class="view-icon">🎓</span>
+                                <span class="view-label">View C: Course Overview</span>
+                            </button>
+                        </div>
+                        <div class="click-down-section">
+                            <button class="click-down-btn" id="btn-click-down" onclick="app.clickDown()" disabled>
+                                ⚡ CLICK DOWN → Proceed to W2 Factory
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- W2: FACTORY WORKSPACE -->
+                    <div class="view-selector w2-views">
+                        <h3>🏭 W2: CONTENT FACTORY</h3>
+                        <div class="view-buttons">
+                            <button class="view-btn w2-btn" data-view="script-editor"
+                                onclick="app.setView('script-editor')">
+                                <span class="view-icon">📝</span>
+                                <span class="view-label">Script Editor</span>
+                            </button>
+                            <button class="view-btn w2-btn" data-view="director" onclick="app.setView('director')">
+                                <span class="view-icon">🎬</span>
+                                <span class="view-label">Director Mode</span>
+                            </button>
+                            <button class="view-btn w2-btn image-gen-btn" onclick="app.setView('image-generator')">
+                                <span class="view-icon">🖼️</span>
+                                <span class="view-label">Image Generator</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- W3: PUBLISHING WORKSPACE -->
+                    <div class="view-selector w3-views">
+                        <h3>🚀 W3: PUBLISHING & DELIVERY</h3>
+                        <div class="view-buttons">
+                            <button class="view-btn w3-btn" data-view="sequencer" onclick="app.setView('sequencer')">
+                                <span class="view-icon">🎞️</span>
+                                <span class="view-label">Video-Free Editor</span>
+                            </button>
+                            <button class="view-btn w3-btn" data-view="quiz" onclick="app.setView('quiz')">
+                                <span class="view-icon">❓</span>
+                                <span class="view-label">Quiz Builder</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tools Section (Simplified) -->
+                    <div class="view-selector">
+                        <h3>🔧 TOOLS</h3>
+                        <div class="view-buttons">
+                            <button class="view-btn" data-view="settings" onclick="app.setView('settings')">
+                                <span class="view-icon">⚙️</span>
+                                <span class="view-label">Global Settings</span>
+                            </button>
+                            <button class="view-btn" data-view="roadmap" onclick="app.setView('roadmap')">
+                                <span class="view-icon">🗺️</span>
+                                <span class="view-label">Project Roadmap</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Export/Import Section -->
+                    <div class="view-selector export-section">
+                        <h3>💾 COURSE MANAGEMENT</h3>
+                        <div class="view-buttons">
+                            <button class="view-btn export-btn" onclick="LMSExport.exportCourseJSON()">
+                                <span class="view-icon">📄</span>
+                                <span class="view-label">Export JSON</span>
+                            </button>
+                            <button class="view-btn export-btn" onclick="LMSExport.exportCourseZIP()">
+                                <span class="view-icon">📦</span>
+                                <span class="view-label">Export ZIP</span>
+                            </button>
+                            <button class="view-btn import-btn" onclick="LMSExport.triggerImport()">
+                                <span class="view-icon">📥</span>
+                                <span class="view-label">Import Course</span>
+                            </button>
+                        </div>
+                        <!-- Google Drive Cloud Sync -->
+                        <div class="view-buttons drive-buttons" style="margin-top: 10px;">
+                            <button class="view-btn drive-btn" onclick="app.saveToDrive()">
+                                <span class="view-icon">☁️</span>
+                                <span class="view-label">Save to Drive</span>
+                            </button>
+                            <button class="view-btn drive-btn" onclick="app.loadFromDrive()">
+                                <span class="view-icon">⬇️</span>
+                                <span class="view-label">Load from Drive</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Access: Hours Overview (Collapsed by default) -->
+                    <details class="hours-overview">
+                        <summary>
+                            <h3>CONTENT BY HOUR (Expand)</h3>
+                        </summary>
+                        <div class="hours-grid" id="hours-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </details>
+                </div>
+
+                <!-- ========================================
+                     NEW VIEWS (Welcome, Image Gen, OAuth)
+                     ======================================== -->
+
+                <!-- Welcome / Onboarding View -->
+                <div class="welcome-view" id="welcome-view" style="display: none;">
+                    <div class="welcome-content">
+                        <h1>👋 Welcome to Brain Candy LMS</h1>
+                        <p>Production Environment v12.08</p>
+                        <div class="welcome-steps">
+                            <div class="step-card">
+                                <span class="step-icon">1</span>
+                                <h3>Connect Google Drive</h3>
+                                <p>Link your account to save progress securely.</p>
+                                <button class="stitch-btn stitch-btn-primary" onclick="app.setView('oauth')">Connect
+                                    Now</button>
+                            </div>
+                            <div class="step-card">
+                                <span class="step-icon">2</span>
+                                <h3>Import or Create</h3>
+                                <p>Load an existing course or start fresh.</p>
+                                <button class="stitch-btn stitch-btn-secondary" onclick="app.dismissWelcome()">Start
+                                    Fresh</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Generator View -->
+                <div class="image-generator-view" id="image-generator-view" style="display: none;">
+                    <div class="view-header">
+                        <h2>🖼️ Image Generator Factory</h2>
+                        <p>Generate educational visuals using Gemini AI</p>
+                        <div class="view-actions">
+                            <button class="action-btn" onclick="app.goHome()">← Back to Dashboard</button>
+                        </div>
+                    </div>
+                    <div class="gen-layout">
+                        <div class="gen-controls">
+                            <div class="input-group">
+                                <label>Prompt</label>
+                                <textarea id="img-gen-prompt" rows="3" placeholder="Describe the image..."></textarea>
+                            </div>
+                            <div class="input-group">
+                                <label>Style</label>
+                                <select id="img-gen-style">
+                                    <option value="line-art">Line Art</option>
+                                    <option value="photorealistic">Photorealistic</option>
+                                    <option value="isometric">Isometric 3D</option>
+                                </select>
+                            </div>
+                            <button class="stitch-btn stitch-btn-primary full-width"
+                                onclick="app.generateImageFromUI()">
+                                ✨ Generate Image
+                            </button>
+                        </div>
+                        <div class="gen-preview">
+                            <div id="img-gen-result" class="img-placeholder">
+                                <span class="material-symbols-outlined">image</span>
+                                <p>Generated image will appear here</p>
+                            </div>
+                            <div class="gen-actions" id="gen-actions" style="display: none;">
+                                <button class="stitch-btn stitch-btn-secondary" onclick="app.saveGeneratedImage()">Save
+                                    to Library</button>
+                                <button class="stitch-btn stitch-btn-ghost"
+                                    onclick="app.downloadGeneratedImage()">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OAuth Connection View -->
+                <div class="oauth-view" id="oauth-view" style="display: none;">
+                    <div class="view-header">
+                        <h2>🔑 Google Drive Connection</h2>
+                        <div class="view-actions">
+                            <button class="action-btn" onclick="app.goHome()">← Back to Dashboard</button>
+                        </div>
+                    </div>
+                    <div class="oauth-container">
+                        <div class="oauth-status-card">
+                            <div class="status-indicator disconnected" id="oauth-indicator">
+                                <span class="material-symbols-outlined">link_off</span>
+                            </div>
+                            <h3 id="oauth-status-text">Not Connected</h3>
+                            <p>Connect your Google Drive to enable cloud saves and backups.</p>
+                            <button id="btn-oauth-login" class="stitch-btn stitch-btn-primary"
+                                onclick="app.handleOAuthLogin()">
+                                <span class="material-symbols-outlined">login</span> Sign in with Google
+                            </button>
+                            <button id="btn-oauth-logout" class="stitch-btn stitch-btn-mid"
+                                onclick="app.handleOAuthLogout()" style="display: none;">
+                                Sign Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW A: All Modules Overview (hidden by default) -->
+                <div class="all-modules-view" id="all-modules-view" style="display: none;">
+                    <div class="view-header">
+                        <h2>📊 VIEW A: All Modules Overview</h2>
+                        <p>At-a-glance view of all modules after individual editing</p>
+                        <div class="view-actions">
+                            <button class="action-btn" onclick="app.goHome()">← Back to Dashboard</button>
+                        </div>
+                    </div>
+                    <div class="modules-grid" id="modules-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- VIEW B: Hour Planner (hidden by default) -->
+                <div class="hour-planner-view" id="hour-planner-view" style="display: none;">
+                    <div class="view-header">
+                        <h2>⏱️ VIEW B: Hour Planner</h2>
+                        <p>Modify an hour/parent at once • Plan media & curricula for each lesson</p>
+                        <div class="view-actions">
+                            <button class="action-btn" onclick="app.goHome()">← Back to Dashboard</button>
+                        </div>
+                    </div>
+                    <div class="hour-selector">
+                        <label>Select Hour:</label>
+                        <select id="hour-planner-select" onchange="app.loadHourPlanner(this.value)">
+                            <option value="">-- Choose an Hour --</option>
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    <div class="hour-planner-content" id="hour-planner-content">
+                        <!-- Populated by JS when hour selected -->
+                    </div>
+                </div>
+
+                <!-- VIEW C: Course Overview (hidden by default) -->
+                <div class="course-overview-view" id="course-overview-view" style="display: none;">
+                    <div class="view-header">
+                        <h2>🎓 VIEW C: Course Curriculum Overview</h2>
+                        <p>Group hours as a COURSE • View perfection scores (85% minimum for delivery)</p>
+                        <div class="view-actions">
+                            <button class="action-btn" onclick="app.goHome()">← Back to Dashboard</button>
+                            <button class="action-btn save" onclick="app.saveCurriculum()">💾 Save Curriculum</button>
+                            <button class="action-btn" onclick="app.exportCurriculumReport()">📄 Export Report</button>
+                        </div>
+                    </div>
+                    <div class="course-perfection-bar">
+                        <div class="perfection-header">
+                            <span>OVERALL PERFECTION</span>
+                            <span id="overall-perfection-score">0%</span>
+                        </div>
+                        <div class="perfection-bar">
+                            <div class="perfection-fill" id="overall-perfection-fill"></div>
+                        </div>
+                        <div class="perfection-status" id="perfection-status">
+                            🔴 NOT READY FOR DELIVERY (Target: 85%)
+                        </div>
+                    </div>
+                    <div class="course-hours-grid" id="course-hours-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div class="course-suggestions" id="course-suggestions">
+                        <h3>📌 SUGGESTIONS</h3>
+                        <ul id="suggestions-list">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ========================================
+                     W2: SCRIPT EDITOR VIEW
+                     ======================================== -->
+                <div class="script-editor-view" id="script-editor-view" style="display: none;">
+                    <div class="view-header">
+                        <h2>📝 W2: Script Editor</h2>
+                        <p>Generate and edit TTS scripts for lessons using Gemini AI</p>
+                        <div class="view-actions">
+                            <button class="action-btn" onclick="app.goHome()">← Back to Dashboard</button>
+                        </div>
+                    </div>
+
+                    <div class="script-editor-layout">
+                        <!-- Lesson Selector Panel -->
+                        <div class="script-lesson-panel">
+                            <h3>SELECT LESSON</h3>
+                            <div class="script-hour-filter">
+                                <select id="script-hour-select" onchange="app.filterScriptLessons(this.value)">
+                                    <option value="">All Hours</option>
+                                    <!-- Populated by JS -->
+                                </select>
+                            </div>
+                            <div class="script-lesson-list" id="script-lesson-list">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Script Editor Panel -->
+                        <div class="script-editor-panel">
+                            <div class="script-editor-header" id="script-editor-header">
+                                <h3>No Lesson Selected</h3>
+                                <div class="script-meta">
+                                    <span class="script-duration">Duration: --</span>
+                                    <span class="script-words">Words: --</span>
+                                </div>
+                            </div>
+
+                            <div class="script-editor-toolbar">
+                                <button class="toolbar-btn" onclick="app.generateScript()"
+                                    title="Generate Script with AI">
+                                    🤖 Generate Script
+                                </button>
+                                <button class="toolbar-btn" onclick="app.refineScript('make it more conversational')"
+                                    title="Make Conversational">
+                                    💬 Conversational
+                                </button>
+                                <button class="toolbar-btn"
+                                    onclick="app.refineScript('make it shorter and more concise')" title="Shorten">
+                                    📐 Shorten
+                                </button>
+                                <select id="script-audio-style" class="toolbar-select">
+                                    <option value="pro_narrator">Professional Narrator</option>
+                                    <option value="casual_instructor">Casual Instructor</option>
+                                    <option value="summary_bot">Summary Bot</option>
+                                </select>
+                            </div>
+
+                            <textarea id="script-editor-textarea" class="script-textarea"
+                                placeholder="Select a lesson to view or generate its script..."></textarea>
+
+                            <div class="script-editor-footer">
+                                <button class="action-btn save" onclick="app.saveScript()">💾 Save Script</button>
+                                <button class="action-btn" onclick="app.previewScript()">▶ Preview TTS</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================
+                     W3: VIDEO-FREE PLAYER EDITOR VIEW
+                     ======================================== -->
+                <div class="sequencer-view" id="sequencer-view" style="display: none;">
+                    <div class="view-header">
+                        <h2><span class="material-symbols-outlined">movie_edit</span> W3: Video-Free Player Editor</h2>
+                        <p>Timeline-based sequencer for arranging slides with audio</p>
+                        <div class="view-actions">
+                            <button class="action-btn" onclick="app.goHome()">← Back to Dashboard</button>
+                            <button class="action-btn" onclick="app.saveSequence()">Save Draft</button>
+                            <button class="action-btn save" onclick="app.exportLesson()">Export Lesson</button>
+                        </div>
+                    </div>
+
+                    <div class="sequencer-layout">
+                        <!-- Left Panel: Asset Library -->
+                        <div class="sequencer-asset-panel stitch-asset-panel">
+                            <h3>Assets</h3>
+
+                            <!-- Upload Zone -->
+                            <div class="stitch-upload-zone">
+                                <span class="material-symbols-outlined icon">upload_file</span>
+                                <h3>Upload Assets</h3>
+                                <p>Drag images or PDFs here</p>
+                                <button class="stitch-btn stitch-btn-secondary" onclick="app.browseAssetFiles()">Browse
+                                    Files</button>
+                            </div>
+
+                            <!-- Asset Grid -->
+                            <div class="asset-library-section">
+                                <p class="asset-section-label">Asset Library</p>
+                                <div class="stitch-asset-grid" id="sequencer-asset-grid">
+                                    <!-- Populated by JS -->
+                                    <div class="asset-placeholder">No assets uploaded</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Center: Preview + Timeline -->
+                        <div class="sequencer-main">
+                            <!-- Lesson Selector -->
+                            <div class="sequencer-lesson-select">
+                                <label>Editing Lesson:</label>
+                                <select id="sequencer-lesson-select" onchange="app.loadSequencerLesson(this.value)">
+                                    <option value="">-- Select a Lesson --</option>
+                                    <!-- Populated by JS -->
+                                </select>
+                            </div>
+
+                            <!-- Preview Window -->
+                            <div class="sequencer-preview stitch-player-stage">
+                                <div class="preview-slide" id="sequencer-preview-slide">
+                                    <div class="preview-placeholder">
+                                        <span class="material-symbols-outlined">image</span>
+                                        <p>Select a lesson and add slides to preview</p>
+                                    </div>
+                                </div>
+                                <div class="stitch-player-overlay" id="sequencer-overlay">
+                                    <h2 id="sequencer-overlay-text">Text overlay will appear here</h2>
+                                </div>
+                            </div>
+
+                            <!-- Player Controls -->
+                            <div class="stitch-player-controls">
+                                <button class="stitch-player-play-btn" onclick="app.toggleSequencerPreview()">
+                                    <span class="material-symbols-outlined" id="sequencer-play-icon">play_arrow</span>
+                                </button>
+                                <span class="stitch-player-time" id="sequencer-time">00:00 / 00:00</span>
+                                <div class="stitch-player-scrubber" id="sequencer-scrubber">
+                                    <div class="stitch-player-scrubber-fill" id="sequencer-scrubber-fill"
+                                        style="width: 0%;">
+                                        <div class="stitch-player-scrubber-handle"></div>
+                                    </div>
+                                </div>
+                                <button class="stitch-btn-icon stitch-btn-ghost"
+                                    onclick="app.fullscreenSequencerPreview()">
+                                    <span class="material-symbols-outlined">fullscreen</span>
+                                </button>
+                            </div>
+
+                            <!-- Timeline -->
+                            <div class="stitch-timeline-container">
+                                <div class="stitch-waveform" id="sequencer-waveform">
+                                    <!-- Waveform visualization -->
+                                </div>
+                                <div class="stitch-timeline-track" id="sequencer-timeline">
+                                    <div class="stitch-timeline-playhead" id="sequencer-playhead" style="left: 0%;">
+                                    </div>
+                                    <!-- Timeline slides populated by JS -->
+                                    <div class="timeline-empty-state">Drag assets here to build your sequence</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Inspector -->
+                        <div class="stitch-inspector" id="sequencer-inspector">
+                            <p class="stitch-inspector-title">Inspector</p>
+
+                            <div class="inspector-empty-state" id="inspector-empty">
+                                <span class="material-symbols-outlined">touch_app</span>
+                                <p>Select a slide to edit its properties</p>
+                            </div>
+
+                            <div class="inspector-content" id="inspector-content" style="display: none;">
+                                <!-- Timing -->
+                                <div class="stitch-inspector-section">
+                                    <label class="stitch-inspector-label">Timing (seconds)</label>
+                                    <div class="inspector-timing-row">
+                                        <input type="text" class="stitch-input" id="inspector-start-time"
+                                            placeholder="Start" oninput="app.updateSlideTimingFromInspector()">
+                                        <span>→</span>
+                                        <input type="text" class="stitch-input" id="inspector-end-time"
+                                            placeholder="End" oninput="app.updateSlideTimingFromInspector()">
+                                    </div>
+                                </div>
+
+                                <!-- Text Overlay -->
+                                <div class="stitch-inspector-section">
+                                    <label class="stitch-inspector-label">Text Overlay</label>
+                                    <textarea class="stitch-input stitch-textarea" id="inspector-overlay-text"
+                                        placeholder="Enter text overlay..."
+                                        oninput="app.updateSlideOverlayFromInspector()"></textarea>
+                                </div>
+
+                                <!-- Position -->
+                                <div class="stitch-inspector-section">
+                                    <label class="stitch-inspector-label">Overlay Position</label>
+                                    <div class="stitch-position-grid">
+                                        <button class="stitch-position-btn" data-pos="top-left"
+                                            onclick="app.setSlidePosition('top-left')"><span
+                                                class="material-symbols-outlined">north_west</span></button>
+                                        <button class="stitch-position-btn" data-pos="top"
+                                            onclick="app.setSlidePosition('top')"><span
+                                                class="material-symbols-outlined">north</span></button>
+                                        <button class="stitch-position-btn" data-pos="top-right"
+                                            onclick="app.setSlidePosition('top-right')"><span
+                                                class="material-symbols-outlined">north_east</span></button>
+                                        <button class="stitch-position-btn" data-pos="left"
+                                            onclick="app.setSlidePosition('left')"><span
+                                                class="material-symbols-outlined">west</span></button>
+                                        <button class="stitch-position-btn" data-pos="center"
+                                            onclick="app.setSlidePosition('center')"><span
+                                                class="material-symbols-outlined">center_focus_strong</span></button>
+                                        <button class="stitch-position-btn" data-pos="right"
+                                            onclick="app.setSlidePosition('right')"><span
+                                                class="material-symbols-outlined">east</span></button>
+                                        <button class="stitch-position-btn" data-pos="bottom-left"
+                                            onclick="app.setSlidePosition('bottom-left')"><span
+                                                class="material-symbols-outlined">south_west</span></button>
+                                        <button class="stitch-position-btn active" data-pos="bottom"
+                                            onclick="app.setSlidePosition('bottom')"><span
+                                                class="material-symbols-outlined">south</span></button>
+                                        <button class="stitch-position-btn" data-pos="bottom-right"
+                                            onclick="app.setSlidePosition('bottom-right')"><span
+                                                class="material-symbols-outlined">south_east</span></button>
+                                    </div>
+                                </div>
+
+                                <!-- Transitions -->
+                                <div class="stitch-inspector-section">
+                                    <label class="stitch-inspector-label">Transitions</label>
+                                    <div class="inspector-transitions-row">
+                                        <select class="stitch-input stitch-select" id="inspector-transition-in"
+                                            onchange="app.updateSlideTransitionFromInspector()">
+                                            <option value="fade">Fade In</option>
+                                            <option value="slide">Slide In</option>
+                                            <option value="cut">None</option>
+                                        </select>
+                                        <select class="stitch-input stitch-select" id="inspector-transition-out"
+                                            onchange="app.updateSlideTransitionFromInspector()">
+                                            <option value="fade">Fade Out</option>
+                                            <option value="slide">Slide Out</option>
+                                            <option value="cut">None</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Delete Slide -->
+                                <div class="stitch-inspector-section">
+                                    <button class="stitch-btn stitch-btn-ghost" style="width: 100%; color: #ff4444;"
+                                        onclick="app.deleteSelectedSlide()">
+                                        <span class="material-symbols-outlined">delete</span> Remove Slide
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================
+                     W3: QUIZ VIEW
+                     ======================================== -->
+                <div class="quiz-view" id="quiz-view" style="display: none;">
+                    <div class="view-header">
+                        <h2><span class="material-symbols-outlined">quiz</span> W3: Quiz Assessment</h2>
+                        <p>End-of-hour knowledge check • 10 questions per hour • 70% passing score</p>
+                        <div class="view-actions">
+                            <select id="quiz-hour-selector" class="stitch-select" onchange="app.loadQuizForHour(this.value)">
+                                <option value="hour1">Hour 1: Sanitation (§83.100)</option>
+                                <option value="hour2">Hour 2: Human Trafficking (DHS Blue Campaign)</option>
+                                <option value="hour3">Hour 3: Texas Laws & Ethics (Chapter 1603)</option>
+                                <option value="hour4">Hour 4: Texas Rules (§83.101-114)</option>
+                            </select>
+                            <button class="action-btn" onclick="app.goHome()">← Back to Dashboard</button>
+                        </div>
+                    </div>
+
+                    <div class="quiz-container">
+                        <!-- Progress -->
+                        <div class="quiz-progress">
+                            <span id="quiz-progress-text">Question 1 of 10</span>
+                            <div class="stitch-progress stitch-progress-lg">
+                                <div class="stitch-progress-fill" id="quiz-progress-fill" style="width: 10%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Question -->
+                        <div class="quiz-question">
+                            <h1 id="quiz-question-text">Loading question...</h1>
+                        </div>
+
+                        <!-- Options -->
+                        <div class="quiz-options" id="quiz-options">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <!-- Feedback -->
+                        <div class="quiz-feedback" id="quiz-feedback" style="display: none;">
+                            <h3 id="quiz-feedback-title">Correct!</h3>
+                            <p id="quiz-feedback-explanation">Explanation will appear here.</p>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="quiz-actions">
+                            <button class="stitch-btn stitch-btn-primary" id="quiz-submit-btn"
+                                onclick="app.submitQuizAnswer()">Submit</button>
+                            <button class="stitch-btn stitch-btn-primary" id="quiz-next-btn"
+                                onclick="app.nextQuizQuestion()" style="display: none;">Next Question</button>
+                        </div>
+
+                        <!-- Completion -->
+                        <div class="quiz-completion" id="quiz-completion" style="display: none;">
+                            <div class="quiz-completion-icon">
+                                <span class="material-symbols-outlined">workspace_premium</span>
+                            </div>
+                            <h2>Quiz Complete!</h2>
+                            <p>You've completed the assessment.</p>
+                            <div class="quiz-score-display">
+                                <span class="score-label">YOUR SCORE</span>
+                                <span class="score-value" id="quiz-final-score">8/10</span>
+                                <span class="score-percent" id="quiz-final-percent">80% Correct</span>
+                            </div>
+                            <div class="quiz-completion-actions">
+                                <button class="stitch-btn stitch-btn-secondary" onclick="app.retryQuiz()">Retry
+                                    Quiz</button>
+                                <button class="stitch-btn stitch-btn-primary" onclick="app.goHome()">Continue</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Roadmap View (hidden by default) -->
+                <div class="roadmap-view" id="roadmap-view" style="display: none;">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Director Mode View (hidden by default) -->
+                <div class="director-view" id="director-view" style="display: none;">
+                    <div class="director-header">
+                        <h2>🎬 Director Mode</h2>
+                        <p>Timeline Editor & Asset Synchronization</p>
+                    </div>
+                    <div class="director-workspace">
+                        <div class="timeline-container">
+                            <!-- Timeline UI will go here -->
+                            <div class="placeholder-message">
+                                <h3>Select a Lesson to Begin Editing</h3>
+                                <p>Drag and drop assets onto the timeline to sync with audio.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson Content (hidden by default) -->
+                <div class="lesson-content" id="lesson-content" style="display: none;">
+                </div>
+
+                <!-- Dev Dashboard View (hidden by default) -->
+                <div class="dev-dashboard" id="dev-dashboard" style="display: none;">
+                    <h2>👨‍💻 Development Status Grid</h2>
+                    <p>All modules with status indicators</p>
+                    <div class="module-grid" id="module-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Laws & Regulations View - Chapter 83 (hidden by default) -->
+                <div class="laws-library" id="laws-library" style="display: none;">
+                    <div class="laws-header">
+                        <h2>⚖️ Laws - Texas Administrative Code</h2>
+                        <p>Chapter 83: Barbers and Cosmetologists</p>
+                        <p class="laws-source">Source: Texas Department of Licensing and Regulation (TDLR)</p>
+                    </div>
+                    <div class="laws-filter">
+                        <button class="filter-btn active" data-filter="all" onclick="app.filterLaws('all')">All</button>
+                        <button class="filter-btn" data-filter="sanitation"
+                            onclick="app.filterLaws('sanitation')">Sanitation</button>
+                        <button class="filter-btn" data-filter="license"
+                            onclick="app.filterLaws('license')">Licensing</button>
+                        <button class="filter-btn" data-filter="establishment"
+                            onclick="app.filterLaws('establishment')">Establishments</button>
+                    </div>
+                    <div class="laws-list" id="laws-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Regulations View - Chapter 1603 (hidden by default) -->
+                <div class="regs-library" id="regs-library" style="display: none;">
+                    <div class="laws-header">
+                        <h2>📜 Regulations - Texas Occupations Code</h2>
+                        <p>Chapter 1603: Regulation of Barbering and Cosmetology</p>
+                        <p class="laws-source">Source: Texas Legislature • Effective 11/30/2025</p>
+                    </div>
+                    <div class="laws-filter">
+                        <button class="filter-btn active" data-filter="all" onclick="app.filterRegs('all')">All</button>
+                        <button class="filter-btn" data-filter="definitions"
+                            onclick="app.filterRegs('definitions')">Definitions</button>
+                        <button class="filter-btn" data-filter="licensing"
+                            onclick="app.filterRegs('licensing')">Licensing</button>
+                        <button class="filter-btn" data-filter="establishments"
+                            onclick="app.filterRegs('establishments')">Establishments</button>
+                        <button class="filter-btn" data-filter="schools"
+                            onclick="app.filterRegs('schools')">Schools</button>
+                        <button class="filter-btn" data-filter="renewal"
+                            onclick="app.filterRegs('renewal')">Renewal</button>
+                        <button class="filter-btn" data-filter="enforcement"
+                            onclick="app.filterRegs('enforcement')">Enforcement</button>
+                    </div>
+                    <div class="regs-list" id="regs-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Content Editor View (hidden by default) -->
+                <div class="content-editor" id="content-editor" style="display: none;">
+                    <div class="editor-header">
+                        <h2>✏️ Content Editor</h2>
+                        <p>Select a module to edit its content, prompts, and curriculum status</p>
+                    </div>
+                    <div class="editor-selector">
+                        <select id="editor-module-select" onchange="app.loadModuleForEdit()">
+                            <option value="">-- Select a Module --</option>
+                        </select>
+                    </div>
+                    <div class="editor-content" id="editor-content">
+                        <!-- Populated when module selected -->
+                    </div>
+                </div>
+
+                <!-- Welcome View -->
+                <div class="welcome-view" id="welcome-view" style="display: none;">
+                    <div class="welcome-card">
+                        <h1>Welcome to LMS Architect</h1>
+                        <p>Your production-ready environment for Cosmetology CE.</p>
+                        <button class="stitch-btn primary" onclick="app.dismissWelcome()">Get Started</button>
+                    </div>
+                </div>
+
+                <!-- Image Generator View -->
+                <div id="image-generator-view" class="view-section" style="display: none;">
+                    <div class="view-header">
+                        <h2>🖼️ AI Image Generator</h2>
+                        <p>Create custom assets using Gemini 1.5 Pro</p>
+                    </div>
+                    <div class="gen-container">
+                        <div class="gen-controls">
+                            <div class="input-group">
+                                <label>Prompt</label>
+                                <textarea id="img-gen-prompt" rows="3" placeholder="Describe the image..."></textarea>
+                            </div>
+                            <div class="input-group">
+                                <label>Style</label>
+                                <select id="img-gen-style">
+                                    <option>Photorealistic</option>
+                                    <option>Line Art</option>
+                                    <option>3D Render</option>
+                                    <option>Watercolor</option>
+                                </select>
+                            </div>
+                            <button class="stitch-btn primary" onclick="app.generateImageFromUI()">Generate
+                                Image</button>
+                        </div>
+                        <div class="gen-result" id="img-gen-result">
+                            <div class="placeholder-art">
+                                <span class="material-symbols-outlined">image</span>
+                                <p>Generated image will appear here</p>
+                            </div>
+                        </div>
+                        <div class="gen-actions" id="gen-actions" style="display: none;">
+                            <button class="stitch-btn secondary" onclick="app.saveGeneratedImage()">Save to
+                                Library</button>
+                            <button class="stitch-btn secondary"
+                                onclick="app.downloadGeneratedImage()">Download</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OAuth View -->
+                <div id="oauth-view" class="view-section" style="display: none;">
+                    <div class="view-header">
+                        <h2>🔗 Google Drive Integration</h2>
+                        <p>Connect your account to save assets directly to Drive.</p>
+                    </div>
+                    <div class="oauth-card">
+                        <div id="oauth-indicator" class="status-indicator disconnected">
+                            <span class="material-symbols-outlined">link_off</span>
+                        </div>
+                        <h3 id="oauth-status-text">Not Connected</h3>
+                        <p>Status: <span id="drive-status">Waiting for input...</span></p>
+                        <div class="oauth-actions">
+                            <button id="btn-oauth-login" class="stitch-btn primary" onclick="app.handleOAuthLogin()">
+                                <span class="material-symbols-outlined">login</span> Connect Google Drive
+                            </button>
+                            <button id="btn-oauth-logout" class="stitch-btn secondary" onclick="app.handleOAuthLogout()"
+                                style="display: none;">
+                                <span class="material-symbols-outlined">logout</span> Disconnect
+                            </button>
+                        </div>
+                        <div class="oauth-help">
+                            <p><strong>Note:</strong> Requires <code>oauth_config.json</code> in <code>data/</code>
+                                folder.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Curriculum Builder / Kanban View (hidden by default) -->
+                <div class="curriculum-builder" id="curriculum-builder" style="display: none;">
+                    <div class="curriculum-header">
+                        <h2>📋 Curriculum Builder</h2>
+                        <p>Drag modules to organize curriculum • Set Include/Exclude/Maybe status</p>
+                        <div class="kanban-controls" style="margin-top: 15px;">
+                            <label for="kanban-hour-filter" style="margin-right: 10px; font-weight: bold;">Filter by
+                                Hour:</label>
+                            <select id="kanban-hour-filter" onchange="app.renderKanbanBoard(this.value)">
+                                <option value="all">Show All Content</option>
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+                    </div>
+                    <div class="kanban-board">
+                        <div class="kanban-column" data-status="include">
+                            <h3>✅ INCLUDE</h3>
+                            <div class="kanban-items" id="kanban-include"></div>
+                        </div>
+                        <div class="kanban-column" data-status="maybe">
+                            <h3>🤔 MAYBE</h3>
+                            <div class="kanban-items" id="kanban-maybe"></div>
+                        </div>
+                        <div class="kanban-column" data-status="exclude">
+                            <h3>❌ EXCLUDE</h3>
+                            <div class="kanban-items" id="kanban-exclude"></div>
+                        </div>
+                        <div class="kanban-column" data-status="unassigned">
+                            <h3>📥 UNASSIGNED</h3>
+                            <div class="kanban-items" id="kanban-unassigned"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Global Settings View (hidden by default) -->
+                <div class="global-settings" id="global-settings" style="display: none;">
+                    <div class="settings-header">
+                        <h2>🎨 Global Style Bible & Settings</h2>
+                        <p>Configure the "Factory Brackets" for Asset Generation (Audio, Visual, Theme)</p>
+                    </div>
+
+                    <div class="settings-grid">
+                        <!-- Audio Settings -->
+                        <div class="settings-card">
+                            <h3>🎙️ Audio Factory</h3>
+                            <div class="setting-group">
+                                <label>Voice ID (ElevenLabs)</label>
+                                <input type="text" id="setting-voice-id" placeholder="21m00Tcm4TlvDq8ikWAM">
+                            </div>
+                            <div class="setting-group">
+                                <label>Voice Name</label>
+                                <input type="text" id="setting-voice-name" placeholder="Rachel">
+                            </div>
+                            <div class="setting-group">
+                                <label>Stability</label>
+                                <input type="range" id="setting-voice-stability" min="0" max="1" step="0.1">
+                                <span id="val-voice-stability">0.5</span>
+                            </div>
+                        </div>
+
+                        <!-- Visual Settings -->
+                        <div class="settings-card">
+                            <h3>🎨 Visual Factory</h3>
+                            <div class="setting-group">
+                                <label>Style Preset</label>
+                                <select id="setting-visual-style">
+                                    <option value="line-art">Line Art (Vector)</option>
+                                    <option value="photorealistic">Photorealistic</option>
+                                    <option value="3d-render">3D Render (Isometric)</option>
+                                    <option value="sketch">Hand Sketch</option>
+                                </select>
+                            </div>
+                            <div class="setting-group">
+                                <label>Global Prompt Prefix</label>
+                                <textarea id="setting-visual-prefix" rows="3"></textarea>
+                            </div>
+                            <div class="setting-group">
+                                <label>Global Negative Prompt</label>
+                                <textarea id="setting-visual-negative" rows="2"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Theme Settings -->
+                        <div class="settings-card">
+                            <h3>🖌️ App Theme</h3>
+                            <div class="setting-group">
+                                <label>Primary Color</label>
+                                <input type="color" id="setting-theme-primary">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-actions">
+                        <button class="action-btn save" onclick="app.saveGlobalSettings()">💾 Save Style Bible</button>
+                        <button class="action-btn reset" onclick="app.resetGlobalSettings()">🔄 Reset to
+                            Defaults</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Core App Scripts -->
+    <script src="js/debug.js"></script>
+    <script src="js/settings_data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/factory.js"></script>
+    <script src="js/director.js"></script>
+    <script src="js/roadmap.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

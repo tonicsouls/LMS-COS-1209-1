@@ -1,0 +1,172 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2025-12-08T17:15:00Z",
+  "source_folder": "plan 1203",
+  "content_manifest": {
+    "hour1": {
+      "title": "Sanitation (§83.100)",
+      "duration_target": "60 minutes",
+      "videos": {
+        "count": 8,
+        "status": "prompts_ready",
+        "files": [
+          {"id": "H1_V1", "name": "FourLevels.mp4", "description": "The Four Levels of Decontamination", "duration": "7 min"},
+          {"id": "H1_V2", "name": "CleaningSanitizing.mp4", "description": "Cleaning vs Sanitizing", "duration": "7 min"},
+          {"id": "H1_V3", "name": "DisinfectingSterilizing.mp4", "description": "Disinfection vs Sterilization", "duration": "7 min"},
+          {"id": "H1_V4", "name": "EPARegistered.mp4", "description": "EPA-Registered Disinfectants", "duration": "7 min"},
+          {"id": "H1_V5", "name": "BleachSolutions.mp4", "description": "Chlorine Bleach Solutions & PPM", "duration": "7 min"},
+          {"id": "H1_V6", "name": "MultiUseSingleUse.mp4", "description": "Multi-Use vs Single-Use Items", "duration": "7 min"},
+          {"id": "H1_V7", "name": "ProhibitedPractices.mp4", "description": "Prohibited Sanitation Practices", "duration": "7 min"},
+          {"id": "H1_V8", "name": "FullProcess.mp4", "description": "Full Sanitation Process Demo", "duration": "11 min"}
+        ]
+      },
+      "audio": {
+        "summary": "H1_Audio_Summary.mp3",
+        "duration": "8-10 min",
+        "status": "prompt_ready"
+      },
+      "quiz": {
+        "flashcards": 10,
+        "source": "quizzes/hour_1_sanitation_quiz/h1_flashcards.md"
+      }
+    },
+    "hour2": {
+      "title": "Human Trafficking Prevention (DHS Blue Campaign)",
+      "duration_target": "60 minutes",
+      "external_content_ratio": "75%",
+      "compliance_note": "ALL content MUST come from DHS Blue Campaign per TDLR requirements",
+      "videos": {
+        "intro_videos": {
+          "count": 3,
+          "status": "prompts_ready",
+          "total_duration": "40 min",
+          "files": [
+            {"id": "H2_V1", "name": "BlueCampaignIntro.mp4", "description": "Introduction to DHS Blue Campaign & Why This Training Matters", "duration": "15 min"},
+            {"id": "H2_V2", "name": "FrontLinesRole.mp4", "description": "Human Trafficking in the Beauty Industry - Why You're on the Front Lines", "duration": "15 min"},
+            {"id": "H2_V3", "name": "ContentPrep.mp4", "description": "Preparing for Blue Campaign Content + Content Warning", "duration": "10 min"}
+          ]
+        },
+        "dhs_sourced": {
+          "count": "3-5",
+          "status": "user_to_source",
+          "total_duration": "~20 min",
+          "source_url": "https://www.dhs.gov/blue-campaign",
+          "placeholder_files": [
+            {"id": "DHS_1", "name": "DHS_BlueCampaign_Video_1.mp4", "status": "placeholder"},
+            {"id": "DHS_2", "name": "DHS_BlueCampaign_Video_2.mp4", "status": "placeholder"},
+            {"id": "DHS_X", "name": "DHS_BlueCampaign_Video_X.mp4", "status": "placeholder"}
+          ]
+        }
+      },
+      "audio": {
+        "summary": "H2_Audio_Summary.mp3",
+        "duration": "8-10 min",
+        "status": "prompt_ready"
+      },
+      "quiz": {
+        "flashcards": 10,
+        "source": "quizzes/hour_2_trafficking_quiz/h2_flashcards.md"
+      },
+      "critical_resources": {
+        "hotline": "1-888-373-7888",
+        "text": "BEFREE (233733)",
+        "website": "https://www.dhs.gov/blue-campaign"
+      }
+    },
+    "hour3": {
+      "title": "Texas Laws & Ethics (Chapter 1603 + Mental Health)",
+      "duration_target": "60 minutes",
+      "legal_scope": "Texas Occupations Code Chapter 1603",
+      "videos": {
+        "count": 10,
+        "status": "prompts_ready",
+        "files": [
+          {"id": "H3_V1", "name": "Chapter1603_Foundation.mp4", "description": "Understanding Chapter 1603 - Your Legal Foundation", "duration": "5 min"},
+          {"id": "H3_V2", "name": "NineServices.mp4", "description": "What is 'Practice of Cosmetology'? - The 9 Protected Services", "duration": "5 min"},
+          {"id": "H3_V3", "name": "BarberVsCosmo.mp4", "description": "Barbering vs. Cosmetology - The Legal Difference", "duration": "5 min"},
+          {"id": "H3_V4", "name": "LicenseDisplay.mp4", "description": "License Display & Advertising - Ethics in Action", "duration": "5 min"},
+          {"id": "H3_V5A", "name": "ScopeOfPractice.mp4", "description": "Scope of Practice - Staying in Your Lane", "duration": "5 min"},
+          {"id": "H3_MH1", "name": "StigmaResources.mp4", "description": "Mental Health: Shake the Stigma + Resources (988, 211)", "duration": "5 min"},
+          {"id": "H3_V6", "name": "EstablishmentLicensing.mp4", "description": "Establishment Licensing Requirements", "duration": "5 min"},
+          {"id": "H3_V7A", "name": "ManagerEthics.mp4", "description": "Manager Responsibilities & Ethics", "duration": "5 min"},
+          {"id": "H3_MH2", "name": "ProfessionalSelfCare.mp4", "description": "Mental Health: Professional Self-Care", "duration": "5 min"},
+          {"id": "H3_V8", "name": "CE_ProfessionalGrowth.mp4", "description": "Continuing Education as Professional & Ethical Growth", "duration": "5 min"}
+        ]
+      },
+      "audio": {
+        "summary": "H3_Audio_Summary.mp3",
+        "duration": "8-10 min",
+        "status": "prompt_ready"
+      },
+      "quiz": {
+        "flashcards": 10,
+        "source": "quizzes/hour_3_laws_quiz/h3_flashcards.md"
+      }
+    },
+    "hour4": {
+      "title": "Texas Rules & Mental Health (§83.101-114)",
+      "duration_target": "60 minutes",
+      "legal_scope": "16 TAC Chapter 83 §83.101-§83.114",
+      "videos": {
+        "count": 11,
+        "status": "prompts_ready",
+        "files": [
+          {"id": "H4_V1", "name": "Section83_101.mp4", "description": "§83.101 - Sanitation Standards Implementation", "duration": "5 min"},
+          {"id": "H4_V2", "name": "Section83_102.mp4", "description": "§83.102 - Personal Hygiene Requirements", "duration": "5 min"},
+          {"id": "H4_V3A", "name": "Sections83_103to105.mp4", "description": "§83.103-105 - Tool Disinfection Procedures", "duration": "5 min"},
+          {"id": "H4_MH3", "name": "StressBoundaries.mp4", "description": "Mental Health: Managing Workplace Stress & Boundaries", "duration": "5 min"},
+          {"id": "H4_V4", "name": "Sections83_106to108.mp4", "description": "§83.106-108 - Workstation & Facility Standards", "duration": "5 min"},
+          {"id": "H4_V5", "name": "Sections83_109to110.mp4", "description": "§83.109-110 - Prohibited Practices & Product Handling", "duration": "5 min"},
+          {"id": "H4_V6A", "name": "Sections83_111to112.mp4", "description": "§83.111-112 - Blood Exposure & Emergency Procedures", "duration": "5 min"},
+          {"id": "H4_MH4", "name": "TraumaInformedCare.mp4", "description": "Mental Health: Trauma-Informed Care in the Salon", "duration": "5 min"},
+          {"id": "H4_V7", "name": "Sections83_113to114.mp4", "description": "§83.113-114 - Enforcement & Compliance", "duration": "5 min"},
+          {"id": "H4_V8A", "name": "IntegrationWrapUp.mp4", "description": "Chapter 83 Integration & Course Wrap-Up", "duration": "5 min"},
+          {"id": "H4_MH5_6", "name": "FINAL_Resources.mp4", "description": "Mental Health: Final Resources & Self-Care Commitment", "duration": "5 min"}
+        ]
+      },
+      "audio": {
+        "summary": "H4_Audio_Summary.mp3",
+        "duration": "8-10 min",
+        "status": "prompt_ready"
+      },
+      "quiz": {
+        "flashcards": 10,
+        "source": "quizzes/hour_4_rules_quiz/h4_flashcards.md"
+      }
+    }
+  },
+  "image_assets": {
+    "total_count": 26,
+    "status": "prompts_ready",
+    "by_chapter": {
+      "C1_Sanitation": ["Ladder", "Bleach", "EPARegistration", "MultiSingleUse", "DisinfectantTree", "ContactTime"],
+      "C2_Trafficking": ["DHSLogo", "RedFlags", "WhatToDo", "BlueCampaignCard"],
+      "C3_Laws": ["NineServices", "BarberCosmo", "LicenseDisplay", "ScopeReferral", "988Resources", "EstablishmentLicense", "ManagerEthics", "CEInvestment"],
+      "C4_Rules": ["EPA_Required", "Handwashing", "ToolProcessing", "StorageStandards", "NoDoubleDipping", "BloodbornePathogen", "StressManagement", "EnforcementEscalation"]
+    }
+  },
+  "prompt_sources": {
+    "hour1": "hours 1 and 2/hr1/HOUR1_PROMPTS_SANITATION_83-100_v2.md",
+    "hour2": "hours 1 and 2/HOUR2_PROMPTS_HUMAN_TRAFFICKING.md",
+    "hour3": "hours 3 and 4/HOUR3_PROMPTS_CHAPTER1603_v1.md",
+    "hour4": "hours 3 and 4/HOUR4_PROMPTS_CHAPTER83_v1.md",
+    "mental_health": [
+      "hours 3 and 4/HOUR4_MENTAL_HEALTH_3_Recognizing_Struggles.md",
+      "hours 3 and 4/HOUR4_MENTAL_HEALTH_4_Trauma_Informed_Care.md",
+      "hours 3 and 4/HOUR4_MENTAL_HEALTH_5-6_Resources_SelfCare.md"
+    ]
+  },
+  "total_course_summary": {
+    "total_hours": 4,
+    "total_minutes": 240,
+    "total_videos": 32,
+    "total_quiz_questions": 40,
+    "compliance": {
+      "sanitation_hour": "Hour 1 (§83.100)",
+      "human_trafficking_hour": "Hour 2 (DHS Blue Campaign)",
+      "laws_and_rules": "Hours 3-4 (Chapter 1603 + §83.101-114)",
+      "mental_health": "Integrated throughout Hours 3-4",
+      "ethics": "Integrated throughout all hours"
+    }
+  }
+}

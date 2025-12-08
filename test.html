@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JS Test</title>
+</head>
+<body>
+    <h1 id="status">Loading...</h1>
+    <pre id="log"></pre>
+    
+    <script>
+        function log(msg) {
+            document.getElementById('log').textContent += msg + '\n';
+        }
+        
+        // Test fetch
+        fetch('data/lms_content.json')
+            .then(r => r.json())
+            .then(data => {
+                log('✅ lms_content.json loaded: ' + data.hours?.length + ' hours');
+            })
+            .catch(e => log('❌ lms_content.json error: ' + e));
+        
+        fetch('data/quiz_data.json')
+            .then(r => r.json())
+            .then(data => {
+                log('✅ quiz_data.json loaded');
+            })
+            .catch(e => log('❌ quiz_data.json error: ' + e));
+            
+        // Test app.js loading
+        const script = document.createElement('script');
+        script.src = 'js/app.js';
+        script.onload = () => {
+            log('✅ app.js loaded');
+            try {
+                const test = new LMSApp();
+                log('✅ LMSApp created');
+            } catch(e) {
+                log('❌ LMSApp error: ' + e.message);
+            }
+        };
+        script.onerror = (e) => log('❌ app.js load error: ' + e);
+        document.body.appendChild(script);
+        
+        document.getElementById('status').textContent = 'Test complete - check results below';
+    </script>
+</body>
+</html>

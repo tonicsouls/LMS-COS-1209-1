@@ -1,0 +1,132 @@
+/* Roadmap View Styles */
+
+.roadmap-view {
+    padding: 20px;
+    background: #f8f9fa;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.roadmap-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.roadmap-legend {
+    display: flex;
+    gap: 10px;
+}
+
+.legend-item {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: white;
+}
+
+.roadmap-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.roadmap-label {
+    width: 150px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-right: 20px;
+    font-size: 14px;
+}
+
+.roadmap-track {
+    flex-grow: 1;
+    height: 50px;
+    background: #ecf0f1;
+    border-radius: 6px;
+    display: flex;
+    overflow: hidden;
+    /* rounded corners clip children */
+    border: 1px solid #bdc3c7;
+}
+
+.roadmap-block {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 11px;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    padding: 4px;
+}
+
+.roadmap-block:hover {
+    opacity: 0.9;
+}
+
+.block-title {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.block-time {
+    font-size: 9px;
+    opacity: 0.8;
+}
+
+/* Color Codes */
+.media-video {
+    background-color: #9b59b6;
+}
+
+/* Purple */
+.media-audio {
+    background-color: #3498db;
+}
+
+/* Blue */
+.media-quiz {
+    background-color: #e67e22;
+}
+
+/* Orange */
+.media-event {
+    background-color: #e74c3c;
+}
+
+/* Red */
+.media-game {
+    background-color: #2ecc71;
+}
+
+/* Green */
+.media-text {
+    background-color: #795548;
+}
+
+/* Brown */
+.roadmap-block.empty {
+    background-color: transparent;
+    color: #95a5a6;
+    font-style: italic;
+    border-right: none;
+}

@@ -1,0 +1,53 @@
+{
+    "global_defaults": {
+        "audio_style_id": "pro_narrator",
+        "visual_style_id": "tech_line_art",
+        "draft_mode": true
+    },
+    "audio_styles": [
+        {
+            "id": "pro_narrator",
+            "name": "Professional Narrator",
+            "voice_id": "21m00Tcm4TlvDq8ikWAM",
+            "description": "Clear, authoritative, standard American accent. Best for Code and Theory."
+        },
+        {
+            "id": "casual_instructor",
+            "name": "Casual Instructor",
+            "voice_id": "AZnzlk1XvdvUeBnXmlld",
+            "description": "Friendly, conversational, slightly faster pace. Best for Hooks and Examples."
+        },
+        {
+            "id": "summary_bot",
+            "name": "Summary Bot",
+            "voice_id": "TxGEqnHWrfWFTfGW9XjX",
+            "description": "Concise, slightly robotic but very clear. Best for Summaries and Notecards."
+        }
+    ],
+    "visual_styles": [
+        {
+            "id": "tech_line_art",
+            "name": "Technical Line Art",
+            "prompt_template": "Create a clean, black and white technical line art illustration of {topic}. Style: Minimalist, educational diagram, white background, high contrast, no shading.",
+            "description": "Clean diagrams best for explaining tools and sanitation procedures."
+        },
+        {
+            "id": "isometric_3d",
+            "name": "Isometric 3D",
+            "prompt_template": "Create a 3D isometric render of {topic}. Style: Soft lighting, matte finish, pastel color palette (blue, white, grey), clean composition, white background.",
+            "description": "Modern, engaging 3D look for abstract concepts or room layouts."
+        },
+        {
+            "id": "photorealistic",
+            "name": "Photorealistic",
+            "prompt_template": "A high-resolution photorealistic image of {topic}. Style: Professional photography, studio lighting, sharp focus, 8k resolution.",
+            "description": "Real-world look for recognizing actual skin conditions or specific tools."
+        },
+        {
+            "id": "flat_lay",
+            "name": "Professional Flat Lay",
+            "prompt_template": "A professional flat-lay photography of {topic} arranged neatly on a clean wooden desk. Style: Top-down view, soft natural lighting, organized composition.",
+            "description": "Great for showing a collection of items or documents."
+        }
+    ]
+}
