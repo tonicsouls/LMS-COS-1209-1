@@ -1010,41 +1010,9 @@ class LMSApp {
         else element.classList.add('status-maybe'); // Yellow/Default
     }
 
-    toggleHour(hourId) {
-        const hourItem = document.querySelector(`.hour-item[data-hour-id="${hourId}"]`);
-        if (hourItem) {
-            hourItem.querySelector('.lesson-list').classList.toggle('expanded');
-            hourItem.querySelector('.hour-arrow').classList.toggle('expanded');
-        }
-    }
-
-    expandHour(hourId) {
-        const hourItem = document.querySelector(`.hour-item[data-hour-id="${hourId}"]`);
-        if (hourItem) {
-            hourItem.querySelector('.lesson-list').classList.add('expanded');
-            hourItem.querySelector('.hour-arrow').classList.add('expanded');
-        }
-    }
-
-    selectLesson(hourId, lessonId) {
-        const hour = window.LMS_CONTENT.hours.find(h => h.id === hourId);
-        const lesson = hour.lessons.find(l => l.id === lessonId);
-        if (!hour || !lesson) return;
-
-        this.currentHour = hour;
-        this.currentLesson = lesson;
-
-        // Find index in flat list
-        this.lessonIndex = this.flatLessons.findIndex(fl => fl.lesson.id === lessonId);
-
-        this.updateSidebarActive(lessonId);
-        this.updateBreadcrumb(hour.title, lesson.title);
-        this.renderLesson(lesson);
-        this.updateNavButtons();
-
-        this.hideAllViews();
-        document.getElementById('lesson-content').style.display = 'block';
-    }
+    // NOTE: toggleHour, expandHour, selectLesson are defined earlier (lines 316-420)
+    // The buildNavigation() function creates .nav-hour/.nav-lesson elements
+    // Those methods work with that structure
 
     renderLesson(lesson) {
         const lessonContent = document.getElementById('lesson-content');
@@ -1248,12 +1216,7 @@ class LMSApp {
         }
     }
 
-    hideAllViews() {
-        ['dashboard', 'dev-dashboard', 'laws-library', 'regs-library', 'content-editor', 'curriculum-builder', 'lesson-content', 'global-settings', 'director-view', 'roadmap-view', 'all-modules-view', 'hour-planner-view', 'course-overview-view', 'script-editor-view', 'sequencer-view', 'quiz-view'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.style.display = 'none';
-        });
-    }
+    // NOTE: hideAllViews() is defined at line 52
 
     goHome() {
         this.hideAllViews();
